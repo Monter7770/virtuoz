@@ -3,248 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Виртуоз — кондитерский цех в Киселёвске. Торты на заказ, пирожные, печенье</title>
-<meta name="description" content="Кондитерский цех «Виртуоз» в Киселёвске с 2000 года. Торты на заказ, пирожные, печенье. Опт для кафе и магазинов Кузбасса. Тел. +7 908 948-65-31">
+<title>Виртуоз — кондитерский цех в Киселёвске</title>
+<meta name="description" content="Кондитерский цех «Виртуоз», Киселёвск, с 2000 года. Торты на заказ, пирожные, печенье. Опт для кафе и магазинов Кузбасса. +7 908 948-65-31">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#fffaf0; --paper:#fffdf7; --ink:#2a1a12; --muted:#8a7263;
-    --brown:#421e10; --berry:#7d2b4e; --gold:#c9873f; --marigold:#fcce1e;
-    --line:#eee2d2; --milk:#fff3e2;
-    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
-    --sans:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+    --olive:#1d0b0d; --forest:#103b15; --lemon:#f7ea48; --cream:#fcf9f0;
+    --sage:#dbe2dc; --white:#ffffff;
+    --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);
-    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{margin:0;background:var(--olive);color:var(--cream);font-family:var(--sans);
+    line-height:1.45;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 30px}
 
-  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;
-    background:rgba(255,250,240,.82);backdrop-filter:blur(14px);border-bottom:1px solid transparent}
-  header.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 30px -20px rgba(66,30,16,.35)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
-  .logo{font-family:var(--serif);font-size:26px;color:var(--brown);line-height:1}
-  .logo small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;
-    text-transform:uppercase;color:var(--muted);margin-top:5px}
-  .menu{display:flex;gap:28px;font-size:14.5px;color:var(--muted)}
-  .menu a{position:relative;padding:4px 0}
-  .menu a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
-    background:var(--berry);transition:.25s}
-  .menu a:hover{color:var(--ink)}
-  .menu a:hover:after{width:100%}
-  .call{display:inline-flex;align-items:center;gap:9px;background:var(--brown);color:#fff;
-    padding:12px 20px;border-radius:100px;font-size:14px;font-weight:500;transition:.25s}
-  .call:hover{background:var(--berry);transform:translateY(-1px)}
+  .nav{position:sticky;top:0;z-index:40;background:var(--olive);border-bottom:1px solid rgba(219,226,220,.16)}
+  .nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px;gap:20px}
+  .nav-links{display:flex;gap:26px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+  .nav-links a{opacity:.82;transition:.2s}
+  .nav-links a:hover{opacity:1;color:var(--lemon)}
+  .nav-right{display:flex;justify-content:flex-end}
+  .wordmark{font-size:32px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--cream);text-align:center}
+  .wordmark small{display:block;font-size:9px;letter-spacing:.22em;opacity:.6;margin-top:4px;font-weight:400}
+  .nav-cta{font-size:14px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--white);
+    padding:9px 14px;border-radius:1px;transition:.2s}
+  .nav-cta:hover{background:var(--white);color:var(--olive)}
 
-  .hero{position:relative;padding:150px 0 80px;overflow:hidden;
-    background:
-      radial-gradient(760px 480px at 92% 6%, rgba(252,206,30,.30), transparent 62%),
-      radial-gradient(640px 420px at -6% 108%, rgba(201,135,63,.18), transparent 60%);}
-  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
-  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,5vw,64px);
-    line-height:1.05;margin:16px 0 22px;color:var(--brown);letter-spacing:-.01em}
-  .hero h1 em{font-style:italic;color:var(--berry)}
-  .lead{font-size:17.5px;color:var(--muted);max-width:470px;margin:0 0 30px}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px}
-  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--berry);color:#fff;
-    padding:16px 30px;border-radius:100px;font-weight:600;font-size:15px;border:0;cursor:pointer;
-    transition:.25s;box-shadow:0 14px 30px -16px rgba(125,43,78,.7);font-family:inherit}
-  .btn:hover{background:#5f1f3a;transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(125,43,78,.75)}
-  .btn.light{background:transparent;color:var(--brown);border:1px solid rgba(66,30,16,.28);box-shadow:none}
-  .btn.light:hover{background:var(--brown);color:#fff;border-color:var(--brown)}
-  .stats{display:flex;gap:36px;flex-wrap:wrap}
-  .stat b{display:block;font-family:var(--serif);font-size:30px;color:var(--brown);line-height:1}
-  .stat span{font-size:12.5px;color:var(--muted)}
-  .stat b span{font-size:inherit;color:inherit;font-family:inherit}
+  /* hero */
+  .hero{position:relative;min-height:calc(100vh - 80px);display:flex;align-items:flex-end;
+    overflow:hidden;border-bottom:1px solid rgba(219,226,220,.14)}
+  .hero-bg{position:absolute;inset:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
+  .hero-bg:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(29,11,13,.72) 0%,rgba(29,11,13,.35) 45%,rgba(29,11,13,.92) 100%)}
+  .hero-in{position:relative;padding:120px 0 64px;width:100%}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:26px}
+  .hero h1{margin:0;font-weight:400;text-transform:uppercase;color:var(--lemon);
+    font-size:clamp(56px,10vw,150px);line-height:.92;letter-spacing:.05em}
+  .hero h1 .thin{display:block;font-size:clamp(24px,3.2vw,46px);letter-spacing:.08em;color:var(--cream);margin-top:18px}
+  .hero-sub{max-width:520px;margin:28px 0 34px;font-size:19px;line-height:1.35;letter-spacing:.02em;color:var(--cream);opacity:.92}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;background:var(--lemon);color:var(--olive);padding:14px 22px;
+    font-size:15px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border-radius:1px;
+    border:1px solid var(--lemon);transition:.18s;cursor:pointer;font-family:inherit}
+  .btn:hover{background:transparent;color:var(--lemon)}
+  .btn.ghost{background:transparent;color:var(--cream);border-color:rgba(252,249,240,.55)}
+  .btn.ghost:hover{border-color:var(--cream);background:transparent;color:var(--cream)}
 
-  .hero-art{position:relative}
-  .frame{border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(66,30,16,.55);
-    transform:rotate(-1.4deg);transition:transform .5s cubic-bezier(.2,.8,.3,1)}
-  .frame img{width:100%;height:auto}
-  .chip{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:100px;
-    padding:11px 18px;font-size:13px;font-weight:500;color:var(--brown);
-    box-shadow:0 18px 40px -22px rgba(66,30,16,.5);display:flex;align-items:center;gap:8px}
-  .chip .dot{width:8px;height:8px;border-radius:50%;background:#3f9d5a;box-shadow:0 0 0 4px rgba(63,157,90,.18)}
-  .chip.a{top:-18px;left:-18px;animation:float 6s ease-in-out infinite}
-  .chip.b{bottom:28px;right:-14px;animation:float 7s ease-in-out infinite .8s}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .strip{border-bottom:1px solid rgba(219,226,220,.16);padding:16px 0;overflow:hidden}
+  .strip-in{display:flex;gap:44px;white-space:nowrap;font-size:13px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--sage);animation:drift 30s linear infinite;width:max-content}
+  @keyframes drift{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.strip-in{animation:none}}
 
-  .marquee{background:var(--brown);color:#f6e7d4;overflow:hidden;padding:15px 0}
-  .marquee-track{display:flex;white-space:nowrap;animation:slide 34s linear infinite;width:max-content}
-  .marquee span{font-family:var(--serif);font-size:18px;padding:0 26px;position:relative}
-  .marquee span:after{content:"✦";position:absolute;right:-6px;color:var(--marigold);font-size:12px;top:4px}
-  @keyframes slide{to{transform:translateX(-50%)}}
-  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.chip{animation:none}}
+  section{padding:88px 0}
+  .sec-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);opacity:.7;margin-bottom:16px}
+  .light{background:var(--cream);color:var(--forest)}
+  .light h2{color:var(--forest)}
+  h2{margin:0 0 18px;font-size:clamp(30px,4vw,46px);font-weight:500;letter-spacing:.04em;
+    line-height:1.1;text-transform:uppercase}
+  .intro{font-size:19px;line-height:1.35;letter-spacing:.02em;max-width:600px;margin:0 0 46px;opacity:.88}
 
-  section{padding:96px 0;scroll-margin-top:80px}
-  .sec-head{max-width:640px;margin-bottom:52px}
-  h2{font-family:var(--serif);font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin:12px 0 16px;color:var(--brown)}
-  .sec-head p{color:var(--muted);font-size:16.5px;margin:0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 30px}
+  .dish img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .dish h3{margin:22px 0 8px;font-size:20px;font-weight:500;letter-spacing:.03em}
+  .dish p{margin:0 0 14px;font-size:17px;line-height:1.35;opacity:.78}
+  .ghost-link{font-size:14px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+    border-bottom:1px solid transparent;padding-bottom:2px;transition:.2s;display:inline-flex;gap:6px}
+  .ghost-link:hover{border-bottom-color:currentColor}
 
-  .gal{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(2,1fr);gap:18px}
-  .tile{position:relative;overflow:hidden;border-radius:20px;background:var(--milk);margin:0}
-  .tile:nth-child(1){grid-row:span 2}
-  .tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.3,1)}
-  .tile:hover img{transform:scale(1.06)}
-  .tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 20px;color:#fff;
-    background:linear-gradient(transparent,rgba(30,14,8,.78));font-size:15px;font-weight:500}
-  .tile figcaption small{display:block;font-weight:400;opacity:.82;font-size:13px;margin-top:2px}
-
-  .builder{background:var(--milk);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .build-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+  /* constructor on dark */
+  .builder{background:var(--olive);border-top:1px solid rgba(219,226,220,.14)}
+  .builder h2{color:var(--lemon)}
+  .builder .intro{color:var(--cream);opacity:.8}
+  .build-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
   .group{margin-bottom:26px}
-  .group>label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted);margin-bottom:12px}
-  .pills{display:flex;flex-wrap:wrap;gap:9px}
-  .pill{border:1px solid rgba(66,30,16,.22);background:transparent;color:var(--brown);
-    padding:11px 18px;border-radius:100px;font-size:14.5px;cursor:pointer;transition:.2s;font-family:inherit}
-  .pill:hover{border-color:var(--berry);color:var(--berry)}
-  .pill.on{background:var(--brown);border-color:var(--brown);color:#fff}
-  .summary{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px;
-    box-shadow:0 30px 60px -40px rgba(66,30,16,.5)}
-  .summary h3{font-family:var(--serif);font-size:24px;margin:0 0 16px;color:var(--brown)}
-  .sum-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
-  .sum-row span:first-child{color:var(--muted)}
-  .sum-row b{font-weight:600;text-align:right}
-  .summary .btn{width:100%;justify-content:center;margin-top:22px}
-  .hint{font-size:12.5px;color:var(--muted);margin:12px 0 0;text-align:center}
+  .group>label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--sage);opacity:.72;margin-bottom:12px}
+  .pills{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{background:transparent;color:var(--cream);border:1px solid rgba(219,226,220,.34);
+    border-radius:1px;padding:11px 16px;font-size:15px;letter-spacing:.02em;cursor:pointer;
+    transition:.18s;font-family:inherit}
+  .pill:hover{border-color:var(--lemon);color:var(--lemon)}
+  .pill.on{background:var(--lemon);border-color:var(--lemon);color:var(--olive);font-weight:600}
+  .summary{border:1px solid rgba(219,226,220,.28);padding:30px}
+  .summary h3{margin:0 0 18px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lemon);font-weight:500}
+  .sum-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;
+    border-bottom:1px solid rgba(219,226,220,.16);font-size:15px}
+  .sum-row span:first-child{opacity:.6;letter-spacing:.03em}
+  .sum-row b{font-weight:500;text-align:right;letter-spacing:.02em}
+  .summary .btn{display:block;width:100%;text-align:center;margin-top:24px}
+  .hint{font-size:12.5px;opacity:.55;margin:12px 0 0;text-align:center;letter-spacing:.02em}
 
-  .wholesale{background:var(--brown);color:#f7ecdd}
-  .wholesale h2{color:#fff}
-  .wholesale .eyebrow{color:var(--marigold)}
-  .wholesale p{color:#d9c7b4}
-  .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .wlist{list-style:none;margin:28px 0 0;padding:0}
-  .wlist li{padding:15px 0 15px 34px;position:relative;border-bottom:1px solid rgba(255,255,255,.12);font-size:15.5px}
-  .wlist li:before{content:"✦";position:absolute;left:2px;color:var(--marigold)}
-  .wcard{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:36px}
-  .wcard b{font-family:var(--serif);font-size:46px;display:block;line-height:1;color:var(--marigold)}
-  .wcard em{font-style:normal;font-size:14px;color:#d9c7b4;display:block;margin-top:8px}
-  .wcard .btn{margin-top:26px;background:var(--marigold);color:#2a1a12;box-shadow:none}
-  .wcard .btn:hover{background:#e3b711;color:#2a1a12}
+  /* wholesale light */
+  .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px;
+    border-top:1px solid var(--sage);padding-top:30px}
+  .num b{display:block;font-size:52px;font-weight:400;letter-spacing:.03em;line-height:1}
+  .num span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .wlist{list-style:none;margin:0;padding:0}
+  .wlist li{padding:15px 0;border-bottom:1px solid var(--sage);font-size:17px;letter-spacing:.01em}
+  .light .btn{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+  .light .btn:hover{background:transparent;color:var(--forest)}
 
-  .contacts{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-  .cline{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
-  .cline .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-width:88px}
-  .cline .v{font-size:16px;font-weight:500}
-  .cline .v a{border-bottom:1px solid rgba(66,30,16,.25)}
-  .cbox{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:32px}
-  .cbox h3{font-family:var(--serif);margin:0 0 8px;font-size:23px;color:var(--brown)}
-  .cbox p{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+  /* footer */
+  footer{background:var(--olive);padding:70px 0 40px;border-top:1px solid rgba(219,226,220,.16)}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .foot h4{margin:0 0 14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);opacity:.7;font-weight:500}
+  .foot a.big{font-size:26px;letter-spacing:.02em;color:var(--lemon)}
+  .foot p{margin:0 0 8px;font-size:15px;color:var(--cream);opacity:.8}
+  .copy{margin-top:50px;padding-top:22px;border-top:1px solid rgba(219,226,220,.14);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);opacity:.55}
 
-  footer{padding:44px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
-  .frow{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .mbar{display:none}
+  .totop{position:fixed;right:24px;bottom:24px;width:40px;height:40px;border-radius:40px;
+    background:var(--forest);color:var(--cream);display:none;align-items:center;justify-content:center;
+    font-size:16px;z-index:45}
+  .totop.show{display:flex}
 
-  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
-  .rv.in{opacity:1;transform:none}
-
-  @media(max-width:960px){
-    .hero{padding:120px 0 56px}
-    .hero-grid{grid-template-columns:1fr;gap:34px}
-    .menu{display:none}
-    .gal{grid-template-columns:1fr;grid-template-rows:auto}
-    .tile:nth-child(1){grid-row:auto}
-    .tile img{height:260px}
-    .build-grid,.wgrid,.contacts{grid-template-columns:1fr;gap:30px}
-    section{padding:68px 0}
-    .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;
-      padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-      background:rgba(255,250,240,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-    .mbar a{flex:1;justify-content:center;padding:14px 10px;font-size:14px}
-    .mbar .btn{box-shadow:none}
-    .hero-cta{display:none}
-    body{padding-bottom:76px}
+  @media(max-width:900px){
+    .nav-in{grid-template-columns:1fr auto;height:64px}
+    .nav-links{display:none}
+    .wordmark{font-size:24px;text-align:left}
+    .hero{min-height:auto}
+    .hero-in{padding:80px 0 46px}
+    .grid3,.build-grid,.cols,.numbers,.foot{grid-template-columns:1fr;gap:30px}
+    section{padding:60px 0}
+    .num b{font-size:40px}
+    .nav-right{display:none}
   }
 </style>
 </head>
 <body>
 
-<header id="hdr">
-  <div class="wrap nav">
-    <a href="#top" class="logo">Виртуоз<small>кондитерский цех · Киселёвск</small></a>
-    <nav class="menu">
-      <a href="#shop">Витрина</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <nav class="nav-links">
+      <a href="#menu">Витрина</a>
       <a href="#builder">Собрать торт</a>
       <a href="#wholesale">Опт</a>
-      <a href="#contacts">Контакты</a>
     </nav>
-    <a class="call" href="tel:+79089486531">Позвонить</a>
+    <a href="#top" class="wordmark">Виртуоз<small>кондитерский цех · Киселёвск</small></a>
+    <div class="nav-right"><a class="nav-cta" href="tel:+79089486531">Позвонить</a></div>
   </div>
 </header>
 
 <div class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Киселёвск · печём с 2000 года</div>
-      <h1>Торт, который помнят<br>дольше, чем <em>праздник</em></h1>
-      <p class="lead">Своё производство, свежая выпечка каждое утро. Торты на заказ, пирожные и печенье — для дома, кафе и магазинов Кузбасса.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#builder">Собрать торт</a>
-        <a class="btn light" href="#wholesale">Опт для бизнеса</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><b><span data-count="25">0</span> лет</b><span>на рынке Кузбасса</span></div>
-        <div class="stat"><b><span data-count="4.6" data-dec="1">0</span> ★</b><span>128 оценок на Яндекс.Картах</span></div>
-        <div class="stat"><b>Своё</b><span>производство в городе</span></div>
-      </div>
-    </div>
-
-    <div class="hero-art">
-      <div class="frame" id="frame"><img src="img/hero.jpg" alt="Торт с шоколадной глазурью и ягодами"></div>
-      <div class="chip a"><span class="dot"></span>Свежая выпечка каждое утро</div>
-      <div class="chip b">Готовим за 2–3 дня</div>
+  <div class="hero-bg"><img src="img/hero.jpg" alt="Торт с шоколадной глазурью"></div>
+  <div class="wrap hero-in">
+    <div class="kicker">Киселёвск · печём с 2000 года</div>
+    <h1>Торты<span class="thin">и пирожные на заказ</span></h1>
+    <p class="hero-sub">Своё производство, свежая выпечка каждое утро. Для дома, кафе и магазинов Кузбасса.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#builder">Собрать торт</a>
+      <a class="btn ghost" href="#wholesale">Опт для бизнеса</a>
     </div>
   </div>
 </div>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>торты на заказ</span><span>пирожные</span><span>печенье</span><span>опт для кафе и магазинов</span><span>доставка по городу</span>
-    <span>торты на заказ</span><span>пирожные</span><span>печенье</span><span>опт для кафе и магазинов</span><span>доставка по городу</span>
+<div class="strip">
+  <div class="strip-in">
+    <span>торты на заказ</span><span>пирожные</span><span>печенье</span><span>опт для кафе</span><span>доставка по городу</span><span>4.6 ★ на Яндекс.Картах</span>
+    <span>торты на заказ</span><span>пирожные</span><span>печенье</span><span>опт для кафе</span><span>доставка по городу</span><span>4.6 ★ на Яндекс.Картах</span>
   </div>
 </div>
 
-<section id="shop">
+<section class="light" id="menu">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Витрина</div>
-      <h2>Что сегодня на полках</h2>
-      <p>Фотографии заменим на ваши — эти показывают, как будет выглядеть блок. Место под снимки уже готово.</p>
-    </div>
-    <div class="gal rv">
-      <figure class="tile">
-        <img src="img/hero.jpg" alt="Торты на заказ">
-        <figcaption>Торты на заказ<small>день рождения · свадьба · корпоратив</small></figcaption>
-      </figure>
-      <figure class="tile">
-        <img src="img/eclairs.jpg" alt="Пирожные">
-        <figcaption>Пирожные<small>эклеры · корзиночки · профитроли</small></figcaption>
-      </figure>
-      <figure class="tile">
-        <img src="img/shop.jpg" alt="Витрина цеха">
-        <figcaption>Свежее каждый день<small>печенье · весовое и в упаковке</small></figcaption>
-      </figure>
+    <div class="sec-label">Витрина</div>
+    <h2>Что печём</h2>
+    <p class="intro">Фотографии заменим на ваши. Сетка уже готова под снимки с производства — квадратные кадры, без рамок и теней.</p>
+    <div class="grid3">
+      <article class="dish">
+        <img src="img/sq_cake.jpg" alt="Торт на заказ">
+        <h3>Торты на заказ</h3>
+        <p>День рождения, свадьба, корпоратив, детский праздник. Бисквит, медовик, шоколадный, «Красный бархат».</p>
+        <a class="ghost-link" href="tel:+79089486531">Заказать →</a>
+      </article>
+      <article class="dish">
+        <img src="img/sq_eclairs.jpg" alt="Пирожные">
+        <h3>Пирожные</h3>
+        <p>Эклеры, корзиночки, профитроли, песочные. Весовые и поштучно, ассорти на поднос.</p>
+        <a class="ghost-link" href="tel:+79089486531">Заказать →</a>
+      </article>
+      <article class="dish">
+        <img src="img/sq_cookies.jpg" alt="Печенье">
+        <h3>Печенье</h3>
+        <p>Песочное, овсяное, сдобное. На развес и в фасовке — удобно для магазина и кафе.</p>
+        <a class="ghost-link" href="tel:+79089486531">Заказать →</a>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="builder" id="builder">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Конструктор</div>
-      <h2>Соберите свой торт за 10 секунд</h2>
-      <p>Выберите вес, вкус, повод и декор — покажем сроки. Стоимость назовём по телефону: она зависит от декора.</p>
-    </div>
+    <div class="sec-label" style="color:var(--sage)">Конструктор</div>
+    <h2>Соберите свой торт</h2>
+    <p class="intro">Выберите вес, вкус, повод и декор — справа соберётся заказ и срок. Стоимость назовём по телефону.</p>
 
     <div class="build-grid">
-      <div class="rv">
+      <div>
         <div class="group">
           <label>Вес</label>
           <div class="pills" data-group="weight">
@@ -286,121 +250,82 @@
         </div>
       </div>
 
-      <div class="summary rv">
-        <h3>Ваш торт</h3>
+      <div class="summary">
+        <h3>Ваш заказ</h3>
         <div class="sum-row"><span>Вес</span><b id="s-weight">1 кг</b></div>
         <div class="sum-row"><span>Вкус</span><b id="s-taste">бисквит со сливочным кремом</b></div>
         <div class="sum-row"><span>Повод</span><b id="s-occasion">день рождения</b></div>
         <div class="sum-row"><span>Декор</span><b id="s-decor">без декора, гладкая отделка</b></div>
         <div class="sum-row"><span>Срок</span><b id="s-term">2–3 дня</b></div>
         <a class="btn" href="tel:+79089486531">Позвонить и заказать</a>
-        <p class="hint">Скажите состав из карточки — сразу назовём цену</p>
+        <p class="hint">Назовите состав из карточки — сразу скажем цену</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="wholesale" id="wholesale">
-  <div class="wrap wgrid">
-    <div class="rv">
-      <div class="eyebrow">Опт</div>
-      <h2>Свежее — на витрину вашего магазина</h2>
-      <p>Поставляем пирожные, печенье и торты кафе, магазинам и организациям Кузбасса. Работаем с малыми партиями — начать можно с одной коробки.</p>
-      <ul class="wlist">
-        <li>Цены производителя, без наценки посредников</li>
-        <li>Малые партии и пробная поставка</li>
-        <li>Доставка по Киселёвску и соседним городам</li>
-        <li>Документы для бухгалтерии и санитарных требований</li>
-      </ul>
-    </div>
-    <div class="wcard rv">
-      <b>4.6 ★</b>
-      <em>рейтинг на Яндекс.Картах при 128 оценках</em>
-      <b style="margin-top:28px">25 лет</b>
-      <em>печём в Киселёвске с 2000 года</em>
-      <a class="btn" href="tel:+79089486531">Обсудить поставку</a>
-    </div>
-  </div>
-</section>
-
-<section id="contacts">
+<section class="light" id="wholesale">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Контакты</div>
-      <h2>Приходите или позвоните</h2>
-    </div>
-    <div class="contacts">
-      <div class="rv">
-        <div class="cline"><div class="k">Адрес</div><div class="v">Киселёвск, ул. Привольная, 5Б</div></div>
-        <div class="cline"><div class="k">Телефон</div><div class="v"><a href="tel:+79089486531">+7 908 948-65-31</a></div></div>
-        <div class="cline"><div class="k">Почта</div><div class="v"><a href="mailto:virtuozzzz@mail.ru">virtuozzzz@mail.ru</a></div></div>
-        <div class="cline"><div class="k">Часы</div><div class="v">Ежедневно, 09:10 – 20:00</div></div>
+    <div class="cols">
+      <div>
+        <div class="sec-label">Опт</div>
+        <h2>Свежее — на вашу витрину</h2>
+        <p class="intro">Поставляем кафе, магазинам и организациям Кузбасса. Малые партии, доставка, документы.</p>
+        <ul class="wlist">
+          <li>Цены производителя, без посредников</li>
+          <li>Пробная поставка — от одной коробки</li>
+          <li>Доставка по Киселёвску и соседним городам</li>
+          <li>Документы для бухгалтерии</li>
+        </ul>
+        <a class="btn" href="tel:+79089486531" style="margin-top:28px">Обсудить поставку</a>
       </div>
-      <div class="cbox rv">
-        <h3>Торт к дате</h3>
-        <p>Позвоните или напишите: подскажем, что успеем сделать к вашему празднику, и сколько это будет стоить.</p>
-        <a class="btn" href="tel:+79089486531">Позвонить</a>
-        <a class="btn light" style="margin-top:10px" href="mailto:virtuozzzz@mail.ru?subject=Заказ%20торта">Написать письмо</a>
+      <div>
+        <div class="numbers">
+          <div class="num"><b><span data-count="25">0</span></b><span>лет на рынке</span></div>
+          <div class="num"><b><span data-count="4.6" data-dec="1">0</span></b><span>рейтинг в картах</span></div>
+          <div class="num"><b>128</b><span>оценок клиентов</span></div>
+        </div>
+        <p class="intro" style="margin-top:34px;font-size:17px">С 2000 года печём в Киселёвске на собственном производстве. Работаем и с частными заказами, и с оптом.</p>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap frow">
-    <div><b style="color:var(--brown)">Кондитерский цех «Виртуоз»</b><br>Киселёвск, ул. Привольная, 5Б · +7 908 948-65-31</div>
-    <div>Торты, пирожные, печенье — розница и опт. Работаем с 2000 года.</div>
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>Телефон</h4>
+        <a class="big" href="tel:+79089486531">+7 908 948-65-31</a>
+        <p style="margin-top:14px">Ежедневно, 09:10 – 20:00</p>
+      </div>
+      <div>
+        <h4>Адрес</h4>
+        <p>Киселёвск,<br>ул. Привольная, 5Б</p>
+      </div>
+      <div>
+        <h4>Почта</h4>
+        <p><a href="mailto:virtuozzzz@mail.ru">virtuozzzz@mail.ru</a></p>
+        <p style="margin-top:14px"><a href="tel:+79089486531" style="color:var(--lemon)">Заказать торт →</a></p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>Кондитерский цех «Виртуоз» · Киселёвск</span>
+      <span>Торты · пирожные · печенье · опт</span>
+    </div>
   </div>
 </footer>
 
-<div class="mbar">
-  <a class="btn light" href="#builder">Собрать торт</a>
-  <a class="btn" href="tel:+79089486531">Позвонить</a>
-</div>
+<a class="totop" id="totop" href="#top" aria-label="Наверх">↑</a>
 
 <script>
-  addEventListener('scroll', function(){
-    document.getElementById('hdr').classList.toggle('scrolled', scrollY > 10);
-  }, {passive:true});
-
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.12});
-  document.querySelectorAll('.rv').forEach(function(n){ io.observe(n); });
-
-  (function(){
-    var nodes = document.querySelectorAll('[data-count]');
-    if(!('IntersectionObserver' in window)){ nodes.forEach(function(n){n.textContent=n.dataset.count}); return; }
-    var ob = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) return;
-        var el=e.target, t=parseFloat(el.dataset.count), d=parseInt(el.dataset.dec||'0',10), st=null;
-        function step(ts){ if(!st) st=ts; var p=Math.min(1,(ts-st)/1200), k=1-Math.pow(1-p,3);
-          el.textContent=(t*k).toFixed(d); if(p<1) requestAnimationFrame(step); }
-        requestAnimationFrame(step); ob.unobserve(el);
-      });
-    },{threshold:.5});
-    nodes.forEach(function(n){ob.observe(n)});
-  })();
-
-  (function(){
-    var art=document.querySelector('.hero-art'), fr=document.getElementById('frame');
-    if(!art||!fr) return;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth<960) return;
-    art.addEventListener('mousemove', function(e){
-      var r=art.getBoundingClientRect();
-      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      fr.style.transform='rotate(-1.4deg) translate('+(x*10)+'px,'+(y*8)+'px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg)';
-    });
-    art.addEventListener('mouseleave', function(){ fr.style.transform='rotate(-1.4deg)'; });
-  })();
-
+  // constructor
   (function(){
     var state={weight:'1 кг', taste:'бисквит со сливочным кремом', occasion:'день рождения', decor:'без декора, гладкая отделка'};
     var termBy = {'1 кг':'2–3 дня','1,5 кг':'2–3 дня','2 кг':'3 дня','3 кг':'3–4 дня','5 кг, два яруса':'5–7 дней'};
     function term(){
-      var t = termBy[state.weight] || '2–3 дня';
-      if(state.decor==='фигурный декор' || state.decor==='по фото из интернета'){
+      var t=termBy[state.weight]||'2–3 дня';
+      if(state.decor==='фигурный декор'||state.decor==='по фото из интернета'){
         t = state.weight.indexOf('5')===0 ? '7–10 дней' : '4–5 дней';
       }
       return t;
@@ -415,7 +340,7 @@
     document.querySelectorAll('[data-group]').forEach(function(g){
       var key=g.dataset.group;
       g.querySelectorAll('.pill').forEach(function(p){
-        p.addEventListener('click', function(){
+        p.addEventListener('click',function(){
           g.querySelectorAll('.pill').forEach(function(x){x.classList.remove('on')});
           p.classList.add('on'); state[key]=p.dataset.val; render();
         });
@@ -423,6 +348,27 @@
     });
     render();
   })();
+
+  // counters
+  (function(){
+    var nodes=document.querySelectorAll('[data-count]');
+    if(!('IntersectionObserver' in window)){ nodes.forEach(function(n){n.textContent=n.dataset.count}); return; }
+    var ob=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el=e.target,t=parseFloat(el.dataset.count),d=parseInt(el.dataset.dec||'0',10),st=null;
+        function step(ts){ if(!st) st=ts; var p=Math.min(1,(ts-st)/1200),k=1-Math.pow(1-p,3);
+          el.textContent=(t*k).toFixed(d); if(p<1) requestAnimationFrame(step); }
+        requestAnimationFrame(step); ob.unobserve(el);
+      });
+    },{threshold:.5});
+    nodes.forEach(function(n){ob.observe(n)});
+  })();
+
+  // back to top
+  addEventListener('scroll',function(){
+    document.getElementById('totop').classList.toggle('show', scrollY>600);
+  },{passive:true});
 </script>
 </body>
 </html>
