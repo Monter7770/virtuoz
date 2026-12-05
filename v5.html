@@ -1213,6 +1213,7 @@
     .header-inner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px}
     .brand-logo{display:flex;align-items:center;gap:11px;font-family:'Cormorant Garamond',Georgia,serif;
       font-size:27px;font-weight:700;font-style:normal;letter-spacing:.01em}
+    .brand-logo span{font-style:normal}
     .brand-logo svg{width:38px;height:38px;flex:0 0 auto}
     .brand-logo small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:8px;
       letter-spacing:.24em;color:var(--text-muted);text-transform:uppercase;margin-top:2px;font-weight:600}
@@ -1252,6 +1253,21 @@
       .hero .stat{padding:0 18px}
       .hero .stat b{font-size:24px}
     }
+
+    .hero .hwrap{display:grid;grid-template-columns:180px minmax(0,1fr) 180px;
+      align-items:center;gap:28px;position:relative}
+    .hero .side{position:relative;border-radius:20px;overflow:hidden;
+      box-shadow:0 26px 50px -28px rgba(43,27,23,.45);border:6px solid #fffdf9}
+    .hero .side img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+    .hero .side.l{transform:rotate(-4deg)}
+    .hero .side.r{transform:rotate(4deg)}
+    .hero .side span{position:absolute;left:10px;bottom:10px;right:10px;text-align:center;
+      font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+      background:rgba(43,27,23,.55);padding:6px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+    @media(max-width:1100px){
+      .hero .hwrap{grid-template-columns:1fr}
+      .hero .side{display:none}
+    }
   </style>
 </head>
 <body>
@@ -1290,7 +1306,9 @@
   <main>
     <!-- Hero -->
     <section class="hero" id="home">
-      <div class="container">
+      <div class="container hwrap">
+        <figure class="side l"><img src="img/sq_cookies.jpg" alt="Печенье"><span>печенье</span></figure>
+        <div class="mid">
         <div class="pill">Свежая выпечка каждое утро · с 2000 года</div>
         <h1>Торты и десерты, в которые<br><em>влюбляются с первого кусочка</em></h1>
         <p class="lead">Торты на заказ, пирожные и печенье собственного производства. Готовим к празднику за 2–3 дня, печём без полуфабрикатов.</p>
@@ -1303,6 +1321,8 @@
           <div class="stat"><b>4.6★</b><span>128 оценок</span></div>
           <div class="stat"><b>100%</b><span>своё производство</span></div>
         </div>
+        </div>
+        <figure class="side r"><img src="img/sq_eclairs.jpg" alt="Пирожные"><span>пирожные</span></figure>
       </div>
     </section>
 
