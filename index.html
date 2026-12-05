@@ -7,12 +7,13 @@
 <meta name="description" content="Кондитерский цех «Виртуоз», Киселёвск, с 2000 года. Торты на заказ, пирожные, печенье. Опт для кафе и магазинов Кузбасса. +7 908 948-65-31">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Prata&display=swap" rel="stylesheet">
 <style>
   :root{
     --olive:#1d0b0d; --forest:#103b15; --lemon:#f7ea48; --cream:#fcf9f0;
     --sage:#dbe2dc; --white:#ffffff;
     --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+    --display:"Prata",Georgia,"Times New Roman",serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -28,7 +29,7 @@
   .nav-links a{opacity:.82;transition:.2s}
   .nav-links a:hover{opacity:1;color:var(--lemon)}
   .nav-right{display:flex;justify-content:flex-end}
-  .wordmark{font-size:32px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--cream);text-align:center}
+  .wordmark{font-family:var(--display);font-size:30px;font-weight:400;letter-spacing:.03em;text-transform:uppercase;color:var(--cream);text-align:center}
   .wordmark small{display:block;font-size:9px;letter-spacing:.22em;opacity:.6;margin-top:4px;font-weight:400}
   .nav-cta{font-size:14px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--white);
     padding:9px 14px;border-radius:1px;transition:.2s}
@@ -43,7 +44,7 @@
     background:linear-gradient(180deg,rgba(29,11,13,.72) 0%,rgba(29,11,13,.35) 45%,rgba(29,11,13,.92) 100%)}
   .hero-in{position:relative;padding:120px 30px 64px;width:100%;max-width:1200px;margin:0 auto}
   .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:26px}
-  .hero h1{margin:0;font-weight:400;text-transform:uppercase;color:var(--lemon);
+  .hero h1{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--lemon);
     font-size:clamp(56px,10vw,150px);line-height:.92;letter-spacing:.05em}
   .hero h1 .thin{display:block;font-size:clamp(24px,3.2vw,46px);letter-spacing:.08em;color:var(--cream);margin-top:18px}
   .hero-sub{max-width:520px;margin:28px 0 34px;font-size:19px;line-height:1.35;letter-spacing:.02em;color:var(--cream);opacity:.92}
@@ -65,7 +66,7 @@
   .sec-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);opacity:.7;margin-bottom:16px}
   .light{background:var(--cream);color:var(--forest)}
   .light h2{color:var(--forest)}
-  h2{margin:0 0 18px;font-size:clamp(30px,4vw,46px);font-weight:500;letter-spacing:.04em;
+  h2{margin:0 0 18px;font-family:var(--display);font-size:clamp(30px,4vw,48px);font-weight:400;letter-spacing:.04em;
     line-height:1.1;text-transform:uppercase}
   .intro{font-size:19px;line-height:1.35;letter-spacing:.02em;max-width:600px;margin:0 0 46px;opacity:.88}
 
@@ -103,7 +104,7 @@
   /* wholesale light */
   .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px;
     border-top:1px solid var(--sage);padding-top:30px}
-  .num b{display:block;font-size:52px;font-weight:400;letter-spacing:.03em;line-height:1}
+  .num b{display:block;font-family:var(--display);font-size:54px;font-weight:400;letter-spacing:.03em;line-height:1}
   .num span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
   .wlist{list-style:none;margin:0;padding:0}
@@ -115,7 +116,7 @@
   footer{background:var(--olive);padding:70px 0 40px;border-top:1px solid rgba(219,226,220,.16)}
   .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
   .foot h4{margin:0 0 14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);opacity:.7;font-weight:500}
-  .foot a.big{font-size:26px;letter-spacing:.02em;color:var(--lemon)}
+  .foot a.big{font-family:var(--display);font-size:28px;letter-spacing:.02em;color:var(--lemon)}
   .foot p{margin:0 0 8px;font-size:15px;color:var(--cream);opacity:.8}
   .copy{margin-top:50px;padding-top:22px;border-top:1px solid rgba(219,226,220,.14);
     display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
