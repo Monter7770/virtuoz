@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виртуоз — кондитерский цех в Киселёвске. Торты, пирожные, печенье</title>
+<meta name="description" content="Кондитерский цех «Виртуоз» в Киселёвске с 2000 года. Торты на заказ, пирожные, печенье. Опт для кафе и магазинов Кузбасса. Тел. +7 908 948-65-31">
+<style>
+  :root{
+    --cream:#fffaf0; --paper:#fffdf7; --ink:#2a1a12; --muted:#8a7263;
+    --brown:#421e10; --berry:#7d2b4e; --gold:#c9873f; --line:#eee2d2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line);background:rgba(250,246,239,.9);
+    position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-family:Georgia,serif;font-size:24px;letter-spacing:.5px;color:var(--brown)}
+  .logo small{display:block;font-family:inherit;font-size:11px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:22px}
+  .nav a:hover{color:var(--berry)}
+  .btn{display:inline-block;background:var(--berry);color:#fff;text-decoration:none;
+    padding:14px 26px;border-radius:10px;font-weight:600;font-size:15px;
+    border:0;cursor:pointer;transition:.2s}
+  .btn:hover{background:#5f1f3a}
+  .btn.ghost{background:transparent;color:var(--brown);border:1px solid var(--brown)}
+  .btn.ghost:hover{background:var(--brown);color:#fff}
+
+  .hero{padding:72px 20px 56px;
+    background:
+      radial-gradient(900px 420px at 88% -10%, rgba(252,206,30,.22), transparent 65%),
+      radial-gradient(720px 380px at -8% 110%, rgba(201,135,63,.18), transparent 62%);
+    border-bottom:1px solid var(--line)}
+  .hero h1{font-family:Georgia,serif;font-size:44px;line-height:1.15;margin:0 0 18px;color:var(--brown)}
+  .roll{display:inline-block;height:1.16em;overflow:hidden;vertical-align:bottom}
+  .track{display:block;transition:transform .55s cubic-bezier(.22,.8,.3,1);will-change:transform}
+  .track b{display:block;height:1.16em;line-height:1.16em;font-weight:inherit}
+  @media(prefers-reduced-motion:reduce){.track{transition:none}}
+  .hero p{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 28px}
+  .hero .row{display:flex;gap:12px;flex-wrap:wrap}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+  .fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .fact b{display:block;font-family:Georgia,serif;font-size:26px;color:var(--berry)}
+  .fact span{font-size:13px;color:var(--muted)}
+
+  section{padding:64px 0;scroll-margin-top:84px}
+  h2{font-family:Georgia,serif;font-size:32px;margin:0 0 10px;color:var(--brown)}
+  .sub{color:var(--muted);margin:0 0 34px;max-width:640px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;display:flex;flex-direction:column}
+  .ph{aspect-ratio:16/10;max-height:280px;background:linear-gradient(135deg,#efe4d5,#e2d2bd);
+    display:flex;align-items:center;justify-content:center;color:#a5907a;
+    font-size:13px;letter-spacing:1px;text-transform:uppercase}
+  .card .body{padding:18px 20px 22px}
+  .card h3{margin:0 0 6px;font-size:19px;color:var(--brown)}
+  .card p{margin:0;font-size:14.5px;color:var(--muted)}
+  .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+  .more>div{overflow:hidden}
+  .card.open .more{grid-template-rows:1fr}
+  .more ul{margin:12px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+  .more li{margin-bottom:6px}
+  .toggle{margin-top:14px;background:none;border:0;padding:0;color:var(--berry);
+    font-size:14px;font-weight:600;cursor:pointer;border-bottom:1px dashed rgba(140,47,57,.4)}
+
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .list{margin:0;padding:0;list-style:none}
+  .list li{padding:12px 0 12px 30px;position:relative;border-bottom:1px solid var(--line);
+    font-size:15.5px}
+  .list li:before{content:"";position:absolute;left:6px;top:20px;width:7px;height:7px;
+    border-radius:50%;background:var(--gold)}
+
+  .panel{background:var(--brown);color:#f6efe6;border-radius:20px;padding:40px}
+  .panel h2{color:#fff;margin-bottom:12px}
+  .panel p{color:#d9cabb}
+  .panel .btn{background:var(--gold);color:#2a211b}
+  .panel .btn:hover{background:#d2ab70}
+
+  form{display:grid;gap:12px;margin-top:22px}
+  input,textarea{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #5b4636;
+    background:#3b2a20;color:#f6efe6;font-size:15px;font-family:inherit}
+  input::placeholder,textarea::placeholder{color:#a8917c}
+  textarea{min-height:90px;resize:vertical}
+
+  footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer b{color:var(--brown)}
+
+  @media(max-width:900px){
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr;gap:28px}
+    .hero h1{font-size:34px}
+    .nav a{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Виртуоз<small>кондитерский цех · Киселёвск</small></div>
+    <div>
+      <a href="#assortment">Ассортимент</a>
+      <a href="#wholesale">Опт</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1><span class="roll"><span class="track" id="track"><b>Торты</b><b>Пирожные</b><b>Печенье</b></span></span><br>собственного производства</h1>
+  <p>Кондитерский цех «Виртуоз» работает в Киселёвске с 2000 года. Печём каждый день, без полуфабрикатов. Торты на заказ и оптовые поставки для кафе и магазинов Кузбасса.</p>
+  <div class="row">
+    <a class="btn" href="#order">Заказать торт</a>
+    <a class="btn ghost" href="#wholesale">Стать оптовым клиентом</a>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b><span data-count="25" data-suffix="">0</span> лет</b><span>на рынке Кузбасса</span></div>
+    <div class="fact"><b><span data-count="4.6" data-dec="1">0</span></b><span>рейтинг на Яндекс.Картах</span></div>
+    <div class="fact"><b>Своё</b><span>производство в городе</span></div>
+    <div class="fact"><b>Опт</b><span>и розница</span></div>
+  </div>
+</div>
+
+<section id="assortment">
+  <div class="wrap">
+    <h2>Ассортимент</h2>
+    <p class="sub">Фотографии и цены появятся, как только пришлёте — карточки готовы, останется вставить.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="ph">фото торта</div>
+        <div class="body">
+          <h3>Торты на заказ</h3>
+          <p>День рождения, свадьба, корпоратив, детский праздник. Классика и индивидуальный дизайн.</p>
+          <div class="more"><div><ul>
+            <li>Срок изготовления — 2–3 дня, фигурные — до недели</li>
+            <li>Вес от 1 до 5 кг, ярусы — по договорённости</li>
+            <li>Бисквит, медовик, шоколадный, «Красный бархат»</li>
+            <li>Надпись и декор по фото из интернета</li>
+          </ul></div></div>
+          <button class="toggle" type="button">Подробнее</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph">фото пирожных</div>
+        <div class="body">
+          <h3>Пирожные</h3>
+          <p>Эклеры, корзиночки, профитроли, песочные и бисквитные — на витрину и под заказ.</p>
+          <div class="more"><div><ul>
+            <li>Весовые и поштучно</li>
+            <li>Ассорти на поднос для праздника</li>
+            <li>Опт для кафе и магазинов — от одной коробки</li>
+            <li>Свежая партия каждое утро</li>
+          </ul></div></div>
+          <button class="toggle" type="button">Подробнее</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph">фото печенья</div>
+        <div class="body">
+          <h3>Печенье</h3>
+          <p>Песочное, овсяное, сдобное. Весовое и в упаковке — удобно для магазинов и кафе.</p>
+          <div class="more"><div><ul>
+            <li>Весовое на развес и в фасовке</li>
+            <li>Длительный срок хранения — удобно для магазина</li>
+            <li>Подходит для чайных наборов и подарков</li>
+            <li>Оптовые цены от производителя</li>
+          </ul></div></div>
+          <button class="toggle" type="button">Подробнее</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="wholesale" style="background:#f3ebdf">
+  <div class="wrap split">
+    <div>
+      <h2>Опт для кафе, магазинов и организаций</h2>
+      <p class="sub">Работаем с торговыми точками Кузбасса: Киселёвск, Прокопьевск, Белово, Новокузнецк.</p>
+      <ul class="list">
+        <li>Цены производителя — без наценки посредников</li>
+        <li>Малые партии: можно начать с одной коробки</li>
+        <li>Доставка по городу и в соседние города</li>
+        <li>Документы для бухгалтерии и санитарных требований</li>
+        <li>Стабильный ассортимент круглый год, включая сезонные позиции</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>Пробная партия</h2>
+      <p>Привезём небольшой объём на пробу — оцените вкус и спрос, без обязательств.</p>
+      <a class="btn" href="#order">Оставить заявку</a>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap split">
+    <div>
+      <h2>Оставьте заявку</h2>
+      <p class="sub">Перезвоним в рабочее время, уточним детали и сроки. Для тортов на заказ — желательно за 2–3 дня.</p>
+      <ul class="list">
+        <li>Телефон: <b>+7 908 948-65-31</b></li>
+        <li>Почта: <b>virtuozzzz@mail.ru</b></li>
+        <li>Адрес: Киселёвск, ул. Привольная, 5Б</li>
+        <li>Часы работы: ежедневно, 09:10–20:00</li>
+      </ul>
+    </div>
+    <div class="panel" id="contacts">
+      <h2>Заявка</h2>
+      <p>Заполните — и мы свяжемся с вами.</p>
+      <form onsubmit="event.preventDefault(); this.querySelector('.ok').style.display='block';">
+        <input placeholder="Как к вам обращаться" required>
+        <input placeholder="Телефон" type="tel" required>
+        <textarea placeholder="Что нужно: торт на заказ, пирожные, оптовая поставка"></textarea>
+        <button class="btn" type="submit">Отправить</button>
+        <div class="ok" style="display:none;color:#c9e6b8;font-size:14px">
+          Заявка принята. Если не перезвоним в течение дня — наберите сами: +7 908 948-65-31.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Кондитерский цех «Виртуоз»</b> · Киселёвск, ул. Привольная, 5Б · +7 908 948-65-31<br>
+    Работаем с 2000 года. Торты, пирожные, печенье — розница и опт.
+  </div>
+</footer>
+
+<script>
+  // 1. Прокрутка слов в заголовке
+  (function(){
+    var track = document.getElementById('track');
+    if (!track) return;
+    var items = track.querySelectorAll('b');
+    if (items.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i = 0;
+    setInterval(function(){
+      i = (i + 1) % items.length;
+      track.style.transform = 'translateY(' + (-i * items[0].offsetHeight) + 'px)';
+    }, 2600);
+  })();
+
+  // 2. Счётчики цифр при появлении
+  (function(){
+    var nodes = document.querySelectorAll('[data-count]');
+    if (!nodes.length || !('IntersectionObserver' in window)) {
+      nodes.forEach(function(n){ n.textContent = n.dataset.count; });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target, target = parseFloat(el.dataset.count),
+            dec = parseInt(el.dataset.dec || '0', 10), start = null;
+        function step(ts){
+          if (!start) start = ts;
+          var p = Math.min(1, (ts - start) / 1200);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (target * eased).toFixed(dec);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        io.unobserve(el);
+      });
+    }, {threshold: 0.4});
+    nodes.forEach(function(n){ io.observe(n); });
+  })();
+
+  // 3. Раскрывающиеся карточки
+  document.querySelectorAll('.card .toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.card');
+      var open = card.classList.toggle('open');
+      btn.textContent = open ? 'Скрыть' : 'Подробнее';
+    });
+  });
+</script>
+</body>
+</html>
