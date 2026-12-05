@@ -38,7 +38,10 @@
   .nav-links a:hover{opacity:1;color:var(--lemon)}
   .nav-links a:hover:after{width:100%}
 
-  .brand{display:flex;align-items:center;gap:16px;justify-content:center}
+  .brand{display:flex;align-items:center;gap:14px;justify-content:center}
+  .emblem{width:44px;height:44px;flex:0 0 auto}
+  @media(max-width:900px){.emblem{width:34px;height:34px}}
+
   .brand .rule{width:34px;height:1px;background:rgba(219,226,220,.4);display:block}
   .wordmark{font-family:var(--display);font-size:31px;letter-spacing:.14em;text-transform:uppercase;
     text-align:center;line-height:1;text-indent:.14em;color:var(--cream);white-space:nowrap}
@@ -195,6 +198,12 @@
     </nav>
     <a href="#top" class="brand" aria-label="Виртуоз — на главную">
       <span class="rule"></span>
+      <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#c9a227" stroke-width="1.6"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#c9a227" stroke-width="0.9" opacity=".75"/>
+        <path d="M50 4c4 6 8 8 12 7-3 5-2 9 1 12-6-1-10 2-13 7-3-5-7-8-13-7 3-3 4-7 1-12 4 1 8-1 12-7Z" fill="#c9a227" opacity=".55"/>
+        <text x="50" y="70" text-anchor="middle" font-family="Prata, Georgia, serif" font-size="54" fill="#f7ea48">В</text>
+      </svg>
       <span class="wordmark">Виртуоз<small>кондитерский цех · Киселёвск</small></span>
       <span class="rule"></span>
     </a>
