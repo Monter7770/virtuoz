@@ -7,146 +7,175 @@
 <meta name="description" content="Кондитерский цех «Виртуоз», Киселёвск, с 2000 года. Торты на заказ, пирожные, печенье. Опт для кафе и магазинов Кузбасса. +7 908 948-65-31">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Prata&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Prata&display=swap" rel="stylesheet">
 <style>
   :root{
     --olive:#1d0b0d; --forest:#103b15; --lemon:#f7ea48; --cream:#fcf9f0;
-    --sage:#dbe2dc; --white:#ffffff;
+    --sage:#dbe2dc; --white:#fff;
     --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
-    --display:"Prata",Georgia,"Times New Roman",serif;
+    --display:"Prata",Georgia,serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--olive);color:var(--cream);font-family:var(--sans);
-    line-height:1.45;-webkit-font-smoothing:antialiased}
+    line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1200px;margin:0 auto;padding:0 30px}
 
-  .nav{position:sticky;top:0;z-index:40;background:var(--olive);border-bottom:1px solid rgba(219,226,220,.16)}
+  /* nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s;
+    border-bottom:1px solid transparent}
+  .nav.solid{background:rgba(29,11,13,.9);backdrop-filter:blur(14px);border-bottom-color:rgba(219,226,220,.16)}
   .nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px;gap:20px}
-  .nav-links{display:flex;gap:26px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
-  .nav-links a{opacity:.82;transition:.2s}
+  .nav-links{display:flex;gap:26px;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+  .nav-links a{opacity:.78;transition:.2s}
   .nav-links a:hover{opacity:1;color:var(--lemon)}
+  .wordmark{font-family:var(--display);font-size:30px;letter-spacing:.03em;text-transform:uppercase;text-align:center}
+  .wordmark small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.24em;opacity:.55;margin-top:5px}
   .nav-right{display:flex;justify-content:flex-end}
-  .wordmark{font-family:var(--display);font-size:30px;font-weight:400;letter-spacing:.03em;text-transform:uppercase;color:var(--cream);text-align:center}
-  .wordmark small{display:block;font-size:9px;letter-spacing:.22em;opacity:.6;margin-top:4px;font-weight:400}
-  .nav-cta{font-size:14px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--white);
-    padding:9px 14px;border-radius:1px;transition:.2s}
-  .nav-cta:hover{background:var(--white);color:var(--olive)}
+  .nav-cta{font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.7);
+    padding:10px 15px;transition:.2s}
+  .nav-cta:hover{background:var(--lemon);border-color:var(--lemon);color:var(--olive)}
 
   /* hero */
-  .hero{position:relative;min-height:calc(100vh - 80px);display:flex;align-items:flex-end;
-    overflow:hidden;border-bottom:1px solid rgba(219,226,220,.14)}
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
   .hero-bg{position:absolute;inset:0}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s ease}
   .hero-bg:after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(29,11,13,.72) 0%,rgba(29,11,13,.35) 45%,rgba(29,11,13,.92) 100%)}
-  .hero-in{position:relative;padding:120px 30px 64px;width:100%;max-width:1200px;margin:0 auto}
-  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:26px}
-  .hero h1{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--lemon);
-    font-size:clamp(56px,10vw,150px);line-height:.92;letter-spacing:.05em}
-  .hero h1 .thin{display:block;font-size:clamp(24px,3.2vw,46px);letter-spacing:.08em;color:var(--cream);margin-top:18px}
-  .hero-sub{max-width:520px;margin:28px 0 34px;font-size:19px;line-height:1.35;letter-spacing:.02em;color:var(--cream);opacity:.92}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .btn{display:inline-block;background:var(--lemon);color:var(--olive);padding:14px 22px;
-    font-size:15px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border-radius:1px;
-    border:1px solid var(--lemon);transition:.18s;cursor:pointer;font-family:inherit}
+    background:radial-gradient(120% 80% at 70% 20%,rgba(29,11,13,.15),rgba(29,11,13,.88) 72%),
+    linear-gradient(180deg,rgba(29,11,13,.35),rgba(29,11,13,.92))}
+  .hero-in{position:relative;width:100%;max-width:1200px;margin:0 auto;padding:150px 30px 70px}
+  .kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage);opacity:.8;margin-bottom:26px}
+  .hero h1{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;
+    color:var(--lemon);font-size:clamp(54px,9.5vw,148px);line-height:.9;letter-spacing:.06em}
+  .hero h1 span{display:block;font-size:clamp(20px,3vw,42px);letter-spacing:.12em;color:var(--cream);margin-top:22px}
+  .hero-sub{max-width:460px;margin:26px 0 34px;font-size:18px;line-height:1.4;opacity:.86}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;background:var(--lemon);color:var(--olive);padding:15px 24px;
+    font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--lemon);
+    transition:.2s;cursor:pointer;font-family:inherit;border-radius:1px}
   .btn:hover{background:transparent;color:var(--lemon)}
-  .btn.ghost{background:transparent;color:var(--cream);border-color:rgba(252,249,240,.55)}
-  .btn.ghost:hover{border-color:var(--cream);background:transparent;color:var(--cream)}
+  .btn.ghost{background:transparent;color:var(--cream);border-color:rgba(252,249,240,.5)}
+  .btn.ghost:hover{border-color:var(--cream)}
+  .scroll-hint{position:absolute;right:30px;bottom:34px;font-size:11px;letter-spacing:.24em;
+    text-transform:uppercase;opacity:.55;writing-mode:vertical-rl}
 
-  .strip{border-bottom:1px solid rgba(219,226,220,.16);padding:16px 0;overflow:hidden}
-  .strip-in{display:flex;gap:44px;white-space:nowrap;font-size:13px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--sage);animation:drift 30s linear infinite;width:max-content}
+  .strip{border-top:1px solid rgba(219,226,220,.16);border-bottom:1px solid rgba(219,226,220,.16);
+    padding:15px 0;overflow:hidden}
+  .strip-in{display:flex;gap:40px;white-space:nowrap;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--sage);animation:drift 32s linear infinite;width:max-content}
   @keyframes drift{to{transform:translateX(-50%)}}
-  @media(prefers-reduced-motion:reduce){.strip-in{animation:none}}
 
-  section{padding:88px 0}
-  .sec-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);opacity:.7;margin-bottom:16px}
+  section{padding:100px 0}
   .light{background:var(--cream);color:var(--forest)}
-  .light h2{color:var(--forest)}
-  h2{margin:0 0 18px;font-family:var(--display);font-size:clamp(30px,4vw,48px);font-weight:400;letter-spacing:.04em;
-    line-height:1.1;text-transform:uppercase}
-  .intro{font-size:19px;line-height:1.35;letter-spacing:.02em;max-width:600px;margin:0 0 46px;opacity:.88}
+  h2{margin:0 0 16px;font-family:var(--display);font-size:clamp(30px,4.4vw,52px);font-weight:400;
+    letter-spacing:.03em;line-height:1.05}
+  .label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+  .intro{font-size:18px;line-height:1.45;max-width:560px;opacity:.85;margin:0 0 44px}
 
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 30px}
-  .dish img{width:100%;aspect-ratio:1/1;object-fit:cover}
-  .dish h3{margin:22px 0 8px;font-size:20px;font-weight:500;letter-spacing:.03em}
-  .dish p{margin:0 0 14px;font-size:17px;line-height:1.35;opacity:.78}
-  .ghost-link{font-size:14px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
-    border-bottom:1px solid transparent;padding-bottom:2px;transition:.2s;display:inline-flex;gap:6px}
-  .ghost-link:hover{border-bottom-color:currentColor}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.3,1)}
+  .reveal.in{opacity:1;transform:none}
 
-  /* constructor on dark */
-  .builder{background:var(--olive);border-top:1px solid rgba(219,226,220,.14)}
-  .builder h2{color:var(--lemon)}
-  .builder .intro{color:var(--cream);opacity:.8}
-  .build-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
-  .group{margin-bottom:26px}
-  .group>label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--sage);opacity:.72;margin-bottom:12px}
-  .pills{display:flex;flex-wrap:wrap;gap:10px}
-  .pill{background:transparent;color:var(--cream);border:1px solid rgba(219,226,220,.34);
-    border-radius:1px;padding:11px 16px;font-size:15px;letter-spacing:.02em;cursor:pointer;
-    transition:.18s;font-family:inherit}
+  /* builder */
+  .builder{position:relative}
+  .build{display:grid;grid-template-columns:1fr .9fr;gap:64px;align-items:center}
+  .group{margin-bottom:24px}
+  .group>label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--sage);opacity:.65;margin-bottom:10px}
+  .pills{display:flex;flex-wrap:wrap;gap:9px}
+  .pill{background:transparent;color:var(--cream);border:1px solid rgba(219,226,220,.3);
+    padding:10px 15px;font-size:14px;cursor:pointer;transition:.18s;font-family:inherit;border-radius:1px}
   .pill:hover{border-color:var(--lemon);color:var(--lemon)}
   .pill.on{background:var(--lemon);border-color:var(--lemon);color:var(--olive);font-weight:600}
-  .summary{border:1px solid rgba(219,226,220,.28);padding:30px}
-  .summary h3{margin:0 0 18px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lemon);font-weight:500}
-  .sum-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;
-    border-bottom:1px solid rgba(219,226,220,.16);font-size:15px}
-  .sum-row span:first-child{opacity:.6;letter-spacing:.03em}
-  .sum-row b{font-weight:500;text-align:right;letter-spacing:.02em}
-  .summary .btn{display:block;width:100%;text-align:center;margin-top:24px}
-  .hint{font-size:12.5px;opacity:.55;margin:12px 0 0;text-align:center;letter-spacing:.02em}
 
-  /* wholesale light */
-  .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px;
-    border-top:1px solid var(--sage);padding-top:30px}
-  .num b{display:block;font-family:var(--display);font-size:54px;font-weight:400;letter-spacing:.03em;line-height:1}
-  .num span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .stage{position:relative;height:520px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px}
+  .stage:before{content:"";position:absolute;left:50%;bottom:44px;transform:translateX(-50%);
+    width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(247,234,72,.16),transparent 62%)}
+  .cake{position:relative;display:flex;flex-direction:column;align-items:center;
+    transition:transform .5s ease}
+  .tier{position:relative;border-radius:6px;transition:height .5s ease,background .4s ease,width .5s ease;
+    box-shadow:inset 14px 0 26px -18px rgba(255,255,255,.5),inset -18px 0 34px -14px rgba(0,0,0,.55)}
+  .tier:after{content:"";position:absolute;left:-1px;right:-1px;top:-11px;height:22px;border-radius:50%;
+    background:var(--top,#fff8e8);box-shadow:inset 0 6px 12px -6px rgba(255,255,255,.9)}
+  .plate{position:absolute;bottom:30px;width:360px;height:28px;border-radius:50%;
+    background:linear-gradient(180deg,#4a2026,#1c0b0e);box-shadow:0 22px 44px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.18)}
+  .topper{position:absolute;top:-46px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    font-family:var(--display);font-size:15px;letter-spacing:.06em;color:var(--lemon)}
+  .candle{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:5px;height:26px;
+    background:repeating-linear-gradient(45deg,#f7ea48 0 5px,#fff 5px 10px)}
+  .flame{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);width:10px;height:14px;
+    border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff4b0,#ffa726);
+    animation:flick 1.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.14)}}
+  .order{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;
+    gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);opacity:.7}
+
+  .sumline{display:flex;justify-content:space-between;gap:16px;padding:13px 0;
+    border-bottom:1px solid rgba(219,226,220,.16);font-size:15px}
+  .sumline span{opacity:.6}
+  .sumline b{font-weight:500;text-align:right}
+  .build .btn{width:100%;text-align:center;margin-top:24px}
+
+  /* gallery */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .tile{position:relative;overflow:hidden;cursor:pointer}
+  .tile img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.3,1),filter .6s}
+  .tile:hover img{transform:scale(1.07)}
+  .tile figcaption{position:absolute;inset:auto 0 0 0;padding:60px 22px 22px;color:#fff;
+    background:linear-gradient(transparent,rgba(20,8,9,.85))}
+  .tile h3{margin:0 0 4px;font-family:var(--display);font-size:22px;font-weight:400;letter-spacing:.03em}
+  .tile p{margin:0;font-size:14px;opacity:.8}
+  .tile:after{content:"";position:absolute;inset:0;border:1px solid rgba(252,249,240,.14);pointer-events:none}
+
+  /* numbers */
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px;
+    border-top:1px solid var(--sage);padding-top:34px}
+  .num b{display:block;font-family:var(--display);font-size:clamp(40px,5vw,64px);font-weight:400;line-height:1}
+  .num span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
   .wlist{list-style:none;margin:0;padding:0}
-  .wlist li{padding:15px 0;border-bottom:1px solid var(--sage);font-size:17px;letter-spacing:.01em}
+  .wlist li{padding:16px 0;border-bottom:1px solid var(--sage);font-size:17px}
   .light .btn{background:var(--forest);border-color:var(--forest);color:var(--cream)}
   .light .btn:hover{background:transparent;color:var(--forest)}
 
-  /* footer */
-  footer{background:var(--olive);padding:70px 0 40px;border-top:1px solid rgba(219,226,220,.16)}
-  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-  .foot h4{margin:0 0 14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);opacity:.7;font-weight:500}
-  .foot a.big{font-family:var(--display);font-size:28px;letter-spacing:.02em;color:var(--lemon)}
-  .foot p{margin:0 0 8px;font-size:15px;color:var(--cream);opacity:.8}
-  .copy{margin-top:50px;padding-top:22px;border-top:1px solid rgba(219,226,220,.14);
-    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
-    font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);opacity:.55}
+  footer{background:var(--olive);padding:80px 0 40px}
+  .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+  .foot h4{margin:0 0 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.55;font-weight:500}
+  .foot a.big{font-family:var(--display);font-size:clamp(24px,3vw,34px);color:var(--lemon)}
+  .foot p{margin:0 0 8px;font-size:15px;opacity:.8}
+  .copy{margin-top:56px;padding-top:22px;border-top:1px solid rgba(219,226,220,.14);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;opacity:.5}
 
-  .totop{position:fixed;right:24px;bottom:24px;width:40px;height:40px;border-radius:40px;
-    background:var(--forest);color:var(--cream);display:none;align-items:center;justify-content:center;
-    font-size:16px;z-index:45}
+  .totop{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:40px;
+    background:var(--forest);display:none;align-items:center;justify-content:center;z-index:45;font-size:15px}
   .totop.show{display:flex}
 
   @media(max-width:900px){
     .nav-in{grid-template-columns:1fr auto;height:64px}
-    .nav-links{display:none}
-    .wordmark{font-size:24px;text-align:left}
-    .hero{min-height:auto}
-    .hero-in{padding:80px 20px 46px}
-    .grid3,.build-grid,.cols,.numbers,.foot{grid-template-columns:1fr;gap:30px}
-    section{padding:60px 0}
-    .num b{font-size:40px}
-    .nav-right{display:none}
+    .nav-links,.nav-right{display:none}
+    .wordmark{font-size:22px;text-align:left}
+    .hero-in{padding:110px 20px 54px}
+    .hero{min-height:88vh}
+    .scroll-hint{display:none}
+    .build,.cols,.nums,.foot{grid-template-columns:1fr;gap:34px}
+    .stage{height:420px;order:-1}
+    .gal{grid-template-columns:1fr}
+    section{padding:64px 0}
+    .tile img{aspect-ratio:4/3}
   }
 </style>
 </head>
 <body>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap nav-in">
     <nav class="nav-links">
       <a href="#menu">Витрина</a>
-      <a href="#builder">Собрать торт</a>
+      <a href="#build">Собрать торт</a>
       <a href="#wholesale">Опт</a>
     </nav>
     <a href="#top" class="wordmark">Виртуоз<small>кондитерский цех · Киселёвск</small></a>
@@ -155,16 +184,17 @@
 </header>
 
 <div class="hero" id="top">
-  <div class="hero-bg"><img src="img/hero.jpg" alt="Торт с шоколадной глазурью"></div>
-  <div class="wrap hero-in">
+  <div class="hero-bg" id="herobg"><img src="img/hero.jpg" alt="Торт"></div>
+  <div class="hero-in">
     <div class="kicker">Киселёвск · печём с 2000 года</div>
-    <h1>Торты<span class="thin">и пирожные на заказ</span></h1>
-    <p class="hero-sub">Своё производство, свежая выпечка каждое утро. Для дома, кафе и магазинов Кузбасса.</p>
-    <div class="hero-actions">
-      <a class="btn" href="#builder">Собрать торт</a>
+    <h1>Торты<span>и пирожные на заказ</span></h1>
+    <p class="hero-sub">Своё производство, свежая выпечка каждое утро. Соберите торт прямо здесь — и позвоните, мы назовём цену.</p>
+    <div class="actions">
+      <a class="btn" href="#build">Собрать торт</a>
       <a class="btn ghost" href="#wholesale">Опт для бизнеса</a>
     </div>
   </div>
+  <div class="scroll-hint">листайте</div>
 </div>
 
 <div class="strip">
@@ -174,102 +204,94 @@
   </div>
 </div>
 
-<section class="light" id="menu">
+<section id="build">
   <div class="wrap">
-    <div class="sec-label">Витрина</div>
-    <h2>Что печём</h2>
-    <p class="intro">Фотографии заменим на ваши. Сетка уже готова под снимки с производства — квадратные кадры, без рамок и теней.</p>
-    <div class="grid3">
-      <article class="dish">
-        <img src="img/sq_cake.jpg" alt="Торт на заказ">
-        <h3>Торты на заказ</h3>
-        <p>День рождения, свадьба, корпоратив, детский праздник. Бисквит, медовик, шоколадный, «Красный бархат».</p>
-        <a class="ghost-link" href="tel:+79089486531">Заказать →</a>
-      </article>
-      <article class="dish">
-        <img src="img/sq_eclairs.jpg" alt="Пирожные">
-        <h3>Пирожные</h3>
-        <p>Эклеры, корзиночки, профитроли, песочные. Весовые и поштучно, ассорти на поднос.</p>
-        <a class="ghost-link" href="tel:+79089486531">Заказать →</a>
-      </article>
-      <article class="dish">
-        <img src="img/sq_cookies.jpg" alt="Печенье">
-        <h3>Печенье</h3>
-        <p>Песочное, овсяное, сдобное. На развес и в фасовке — удобно для магазина и кафе.</p>
-        <a class="ghost-link" href="tel:+79089486531">Заказать →</a>
-      </article>
-    </div>
-  </div>
-</section>
+    <div class="label reveal">Конструктор</div>
+    <h2 class="reveal">Соберите торт<br>и увидите его сразу</h2>
+    <p class="intro reveal">Выбирайте вес, вкус, повод и декор — торт меняется на экране. С ценой определимся по телефону: она зависит от декора.</p>
 
-<section class="builder" id="builder">
-  <div class="wrap">
-    <div class="sec-label" style="color:var(--sage)">Конструктор</div>
-    <h2>Соберите свой торт</h2>
-    <p class="intro">Выберите вес, вкус, повод и декор — справа соберётся заказ и срок. Стоимость назовём по телефону.</p>
-
-    <div class="build-grid">
-      <div>
+    <div class="build">
+      <div class="reveal">
         <div class="group">
           <label>Вес</label>
           <div class="pills" data-group="weight">
-            <button class="pill on" data-val="1 кг">1 кг</button>
-            <button class="pill" data-val="1,5 кг">1,5 кг</button>
-            <button class="pill" data-val="2 кг">2 кг</button>
-            <button class="pill" data-val="3 кг">3 кг</button>
-            <button class="pill" data-val="5 кг, два яруса">5 кг, два яруса</button>
+            <button class="pill on" data-val="1">1 кг</button>
+            <button class="pill" data-val="1.5">1,5 кг</button>
+            <button class="pill" data-val="2">2 кг</button>
+            <button class="pill" data-val="3">3 кг</button>
+            <button class="pill" data-val="5">5 кг, три яруса</button>
           </div>
         </div>
         <div class="group">
           <label>Вкус</label>
           <div class="pills" data-group="taste">
-            <button class="pill on" data-val="бисквит со сливочным кремом">Бисквит</button>
+            <button class="pill on" data-val="бисквит">Бисквит</button>
             <button class="pill" data-val="медовик">Медовик</button>
             <button class="pill" data-val="шоколадный">Шоколадный</button>
-            <button class="pill" data-val="«Красный бархат»">Красный бархат</button>
-            <button class="pill" data-val="с ягодами и сливками">С ягодами</button>
+            <button class="pill" data-val="бархат">Красный бархат</button>
+            <button class="pill" data-val="ягоды">С ягодами</button>
           </div>
         </div>
         <div class="group">
           <label>Повод</label>
           <div class="pills" data-group="occasion">
-            <button class="pill on" data-val="день рождения">День рождения</button>
-            <button class="pill" data-val="свадьба">Свадьба</button>
-            <button class="pill" data-val="корпоратив">Корпоратив</button>
-            <button class="pill" data-val="детский праздник">Детский праздник</button>
-            <button class="pill" data-val="просто так">Просто так</button>
+            <button class="pill on" data-val="День рождения">День рождения</button>
+            <button class="pill" data-val="Свадьба">Свадьба</button>
+            <button class="pill" data-val="Корпоратив">Корпоратив</button>
+            <button class="pill" data-val="Детский праздник">Детский праздник</button>
           </div>
         </div>
         <div class="group">
           <label>Декор</label>
           <div class="pills" data-group="decor">
-            <button class="pill on" data-val="без декора, гладкая отделка">Гладкий</button>
-            <button class="pill" data-val="надпись и ягоды">Надпись и ягоды</button>
-            <button class="pill" data-val="фигурный декор">Фигурный</button>
-            <button class="pill" data-val="по фото из интернета">По фото</button>
+            <button class="pill on" data-val="none">Гладкий</button>
+            <button class="pill" data-val="text">Надпись</button>
+            <button class="pill" data-val="figure">Фигурный</button>
+            <button class="pill" data-val="photo">По фото</button>
           </div>
         </div>
+
+        <div class="sumline"><span>Вес</span><b id="v-weight">1 кг</b></div>
+        <div class="sumline"><span>Срок</span><b id="v-term">2–3 дня</b></div>
+        <a class="btn" href="tel:+79089486531">Позвонить и заказать</a>
       </div>
 
-      <div class="summary">
-        <h3>Ваш заказ</h3>
-        <div class="sum-row"><span>Вес</span><b id="s-weight">1 кг</b></div>
-        <div class="sum-row"><span>Вкус</span><b id="s-taste">бисквит со сливочным кремом</b></div>
-        <div class="sum-row"><span>Повод</span><b id="s-occasion">день рождения</b></div>
-        <div class="sum-row"><span>Декор</span><b id="s-decor">без декора, гладкая отделка</b></div>
-        <div class="sum-row"><span>Срок</span><b id="s-term">2–3 дня</b></div>
-        <a class="btn" href="tel:+79089486531">Позвонить и заказать</a>
-        <p class="hint">Назовите состав из карточки — сразу скажем цену</p>
+      <div class="stage reveal">
+        <div class="plate"></div>
+        <div class="cake" id="cake"></div>
+        <div class="order"><span>Киселёвск</span><span id="v-dish">бисквит · гладкий</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="light" id="wholesale">
+<section class="light" id="menu">
+  <div class="wrap">
+    <div class="label reveal">Витрина</div>
+    <h2 class="reveal">Что печём</h2>
+    <p class="intro reveal">Фотографии заменим на ваши — сетка готова под снимки с производства.</p>
+    <div class="gal">
+      <figure class="tile reveal">
+        <img src="img/sq_cake.jpg" alt="Торты">
+        <figcaption><h3>Торты на заказ</h3><p>день рождения · свадьба · корпоратив</p></figcaption>
+      </figure>
+      <figure class="tile reveal">
+        <img src="img/sq_eclairs.jpg" alt="Пирожные">
+        <figcaption><h3>Пирожные</h3><p>эклеры · корзиночки · профитроли</p></figcaption>
+      </figure>
+      <figure class="tile reveal">
+        <img src="img/sq_cookies.jpg" alt="Печенье">
+        <figcaption><h3>Печенье</h3><p>весовое и в упаковке</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="light" style="padding-top:0" id="wholesale">
   <div class="wrap">
     <div class="cols">
-      <div>
-        <div class="sec-label">Опт</div>
+      <div class="reveal">
+        <div class="label">Опт</div>
         <h2>Свежее — на вашу витрину</h2>
         <p class="intro">Поставляем кафе, магазинам и организациям Кузбасса. Малые партии, доставка, документы.</p>
         <ul class="wlist">
@@ -278,15 +300,15 @@
           <li>Доставка по Киселёвску и соседним городам</li>
           <li>Документы для бухгалтерии</li>
         </ul>
-        <a class="btn" href="tel:+79089486531" style="margin-top:28px">Обсудить поставку</a>
+        <a class="btn" href="tel:+79089486531">Обсудить поставку</a>
       </div>
-      <div>
-        <div class="numbers">
+      <div class="reveal">
+        <div class="nums" style="grid-template-columns:1fr 1fr;margin-top:0">
           <div class="num"><b><span data-count="25">0</span></b><span>лет на рынке</span></div>
           <div class="num"><b><span data-count="4.6" data-dec="1">0</span></b><span>рейтинг в картах</span></div>
           <div class="num"><b>128</b><span>оценок клиентов</span></div>
+          <div class="num"><b>Опт</b><span>и розница</span></div>
         </div>
-        <p class="intro" style="margin-top:34px;font-size:17px">С 2000 года печём в Киселёвске на собственном производстве. Работаем и с частными заказами, и с оптом.</p>
       </div>
     </div>
   </div>
@@ -317,48 +339,31 @@
   </div>
 </footer>
 
-<a class="totop" id="totop" href="#top" aria-label="Наверх">↑</a>
+<a class="totop" id="totop" href="#top">↑</a>
 
 <script>
-  // constructor
-  (function(){
-    var state={weight:'1 кг', taste:'бисквит со сливочным кремом', occasion:'день рождения', decor:'без декора, гладкая отделка'};
-    var termBy = {'1 кг':'2–3 дня','1,5 кг':'2–3 дня','2 кг':'3 дня','3 кг':'3–4 дня','5 кг, два яруса':'5–7 дней'};
-    function term(){
-      var t=termBy[state.weight]||'2–3 дня';
-      if(state.decor==='фигурный декор'||state.decor==='по фото из интернета'){
-        t = state.weight.indexOf('5')===0 ? '7–10 дней' : '4–5 дней';
-      }
-      return t;
-    }
-    function render(){
-      document.getElementById('s-weight').textContent=state.weight;
-      document.getElementById('s-taste').textContent=state.taste;
-      document.getElementById('s-occasion').textContent=state.occasion;
-      document.getElementById('s-decor').textContent=state.decor;
-      document.getElementById('s-term').textContent=term();
-    }
-    document.querySelectorAll('[data-group]').forEach(function(g){
-      var key=g.dataset.group;
-      g.querySelectorAll('.pill').forEach(function(p){
-        p.addEventListener('click',function(){
-          g.querySelectorAll('.pill').forEach(function(x){x.classList.remove('on')});
-          p.classList.add('on'); state[key]=p.dataset.val; render();
-        });
-      });
-    });
-    render();
-  })();
+  // nav solid
+  addEventListener('scroll', function(){
+    document.getElementById('nav').classList.toggle('solid', scrollY > 30);
+    document.getElementById('totop').classList.toggle('show', scrollY > 700);
+    var bg = document.getElementById('herobg');
+    if (bg && scrollY < innerHeight) bg.style.transform = 'translateY(' + (scrollY * .18) + 'px)';
+  }, {passive:true});
+
+  // reveal
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  }, {threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(n){ io.observe(n); });
 
   // counters
   (function(){
-    var nodes=document.querySelectorAll('[data-count]');
-    if(!('IntersectionObserver' in window)){ nodes.forEach(function(n){n.textContent=n.dataset.count}); return; }
-    var ob=new IntersectionObserver(function(es){
+    var nodes = document.querySelectorAll('[data-count]');
+    var ob = new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(!e.isIntersecting) return;
-        var el=e.target,t=parseFloat(el.dataset.count),d=parseInt(el.dataset.dec||'0',10),st=null;
-        function step(ts){ if(!st) st=ts; var p=Math.min(1,(ts-st)/1200),k=1-Math.pow(1-p,3);
+        var el=e.target, t=parseFloat(el.dataset.count), d=parseInt(el.dataset.dec||'0',10), st=null;
+        function step(ts){ if(!st) st=ts; var p=Math.min(1,(ts-st)/1300), k=1-Math.pow(1-p,3);
           el.textContent=(t*k).toFixed(d); if(p<1) requestAnimationFrame(step); }
         requestAnimationFrame(step); ob.unobserve(el);
       });
@@ -366,10 +371,73 @@
     nodes.forEach(function(n){ob.observe(n)});
   })();
 
-  // back to top
-  addEventListener('scroll',function(){
-    document.getElementById('totop').classList.toggle('show', scrollY>600);
-  },{passive:true});
+  // CAKE
+  (function(){
+    var state={weight:'1', taste:'бисквит', occasion:'День рождения', decor:'none'};
+    var cream={
+      'бисквит':  {body:'#f6e7c8', top:'#fff8e8'},
+      'медовик':  {body:'#e0b071', top:'#f2cf9e'},
+      'шоколадный':{body:'#4a2c1f', top:'#6b4130'},
+      'бархат':   {body:'#8c2b3f', top:'#c04a5d'},
+      'ягоды':    {body:'#f3d5dc', top:'#f8e7ea'}
+    };
+    var termBy={'1':'2–3 дня','1.5':'2–3 дня','2':'3 дня','3':'3–4 дня','5':'5–7 дней'};
+    var tiersBy={'1':1,'1.5':1,'2':2,'3':2,'5':3};
+    var widths={'1':220,'1.5':250,'2':280,'3':300,'5':320};
+
+    var cake=document.getElementById('cake');
+
+    function rule(){
+      var t=termBy[state.weight]||'2–3 дня';
+      if(state.decor==='figure'||state.decor==='photo') t = state.weight==='5' ? '7–10 дней' : '4–5 дней';
+      return t;
+    }
+    function draw(){
+      var c=cream[state.taste]||cream['бисквит'];
+      var n=tiersBy[state.weight]||1;
+      var w=widths[state.weight]||220;
+      cake.innerHTML='';
+      for(var i=0;i<n;i++){
+        var d=document.createElement('div');
+        d.className='tier';
+        var h = n===1?110:(n===2?80:64);
+        var ww = w - (n-1-i)*46;
+        d.style.height=h+'px';
+        d.style.width=ww+'px';
+        d.style.background='linear-gradient(180deg,'+c.body+','+c.body+')';
+        d.style.setProperty('--top', c.top);
+        d.style.marginBottom=i<n-1?6:0;
+        cake.appendChild(d);
+      }
+      if(state.decor==='text'){
+        var t=document.createElement('div'); t.className='topper'; t.textContent='С ДНЁМ РОЖДЕНИЯ';
+        cake.appendChild(t);
+      }
+      if(state.decor==='figure'){
+        var c2=document.createElement('div'); c2.className='candle';
+        var f=document.createElement('div'); f.className='flame';
+        c2.appendChild(f); cake.appendChild(c2);
+      }
+      if(state.decor==='photo'){
+        var ph=document.createElement('div'); ph.className='topper';
+        ph.textContent='ФОТО НА ТОРТЕ'; ph.style.opacity='.85';
+        cake.appendChild(ph);
+      }
+      document.getElementById('v-weight').textContent=state.weight.replace('.',',')+' кг';
+      document.getElementById('v-term').textContent=rule();
+      var names={'none':'гладкий','text':'надпись','figure':'фигурный','photo':'по фото'};
+      document.getElementById('v-dish').textContent=state.taste+' · '+names[state.decor];
+    }
+    document.querySelectorAll('[data-group]').forEach(function(g){
+      g.querySelectorAll('.pill').forEach(function(p){
+        p.addEventListener('click',function(){
+          g.querySelectorAll('.pill').forEach(function(x){x.classList.remove('on')});
+          p.classList.add('on'); state[g.dataset.group]=p.dataset.val; draw();
+        });
+      });
+    });
+    draw();
+  })();
 </script>
 </body>
 </html>
