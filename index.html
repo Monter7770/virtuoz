@@ -1268,9 +1268,63 @@
       .hero .hwrap{grid-template-columns:1fr}
       .hero .side{display:none}
     }
+  /* ---------- верхняя полоса, формы, новые блоки ---------- */
+  .topbar{background:#2b1b17;color:#f7efe6;font-size:13px}
+  .topbar-in{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;flex-wrap:wrap}
+  .topbar-item{display:flex;align-items:center;gap:8px}
+  .topbar a{color:#f7efe6;text-decoration:none}
+  .topbar a:hover{color:#e9c79a}
+  .topbar-mess{display:flex;gap:8px;flex-wrap:wrap}
+  .topbar-mess a{border:1px solid rgba(247,239,230,.4);border-radius:999px;padding:3px 12px;font-size:12px}
+  .consent{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--text-secondary);line-height:1.45;margin:2px 0 12px}
+  .consent input{margin-top:2px;flex:0 0 auto}
+  .consent a{color:var(--accent-primary);text-decoration:underline}
+  .copy-btn{border:1px solid var(--border-color);border-radius:999px;padding:4px 12px;font-size:12px;background:transparent;cursor:pointer;color:inherit;margin-left:8px}
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:20px}
+  .step-num{font-family:var(--font-display);font-size:32px;color:var(--accent-primary);line-height:1}
+  .step-card h4{font-family:var(--font-sans);font-size:15px;margin:8px 0 6px}
+  .step-card p{font-size:13px;color:var(--text-secondary)}
+  .wholesale{background:#2b1b17;color:#f7efe6;border-radius:var(--radius-lg);padding:36px;display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center}
+  .wholesale h3{font-family:var(--font-display);font-size:36px;line-height:1.08;margin-bottom:10px}
+  .wholesale p{font-size:15px;color:#e2d3c9;margin-bottom:8px}
+  .wholesale ul{list-style:none;font-size:14px;color:#e2d3c9;display:grid;gap:7px;margin:12px 0 0}
+  .wholesale li:before{content:"—";color:#c08a3e;margin-right:8px}
+  .policy h4{font-family:var(--font-sans);font-size:15px;margin:16px 0 6px}
+  .policy p,.policy li{font-size:13px;color:var(--text-secondary);line-height:1.55}
+  .policy ul{padding-left:18px;margin:6px 0}
+  @media (max-width:860px){.steps-grid{grid-template-columns:repeat(2,1fr)}.wholesale{grid-template-columns:1fr;padding:26px}}
+
+  /* ---------- мобильные правки шапки и цифр ---------- */
+  @media (max-width:560px){
+    .cartbtn{white-space:nowrap;font-size:13px;padding:10px 14px;gap:6px}
+    .brand-logo small{font-size:9.5px;letter-spacing:.1em;white-space:nowrap}
+    .header-actions{gap:8px}
+    .hero h1{font-size:34px;line-height:1.12}
+    .hero .stats{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px;text-align:center;flex-wrap:nowrap}
+    .stat b{font-size:19px;display:block}
+    .stat span{font-size:11px;line-height:1.3}
+  }
+
   </style>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="container topbar-in">
+    <div class="topbar-item">Киселёвск, ул. Привольная, 5Б</div>
+    <div class="topbar-item">
+      <a href="tel:+79089486531">+7 908 948-65-31</a>
+      <span style="opacity:.5">·</span>
+      <span>ежедневно 09:10–20:00</span>
+    </div>
+    <div class="topbar-mess">
+      <a href="https://wa.me/79089486531" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://yandex.ru/maps/org/1768265958/" target="_blank" rel="noopener">Яндекс.Карты</a>
+      <a href="mailto:virtuozzzz@mail.ru">Почта</a>
+    </div>
+  </div>
+</div>
 
   <!-- Header -->
   <header class="header">
@@ -1309,15 +1363,15 @@
       <div class="container hwrap">
         <figure class="side l"><img src="img/sq_cookies.jpg" alt="Печенье"><span>печенье</span></figure>
         <div class="mid">
-        <div class="pill">Свежая выпечка каждое утро · с 2000 года</div>
-        <h1>Торты и десерты, в которые<br><em>влюбляются с первого кусочка</em></h1>
+        <div class="pill">Своё производство · с 2000 года · Киселёвск</div>
+        <h1>Торты на заказ и свежая выпечка<br><em>в Киселёвске — без полуфабрикатов</em></h1>
         <p class="lead">Торты на заказ, пирожные и печенье собственного производства. Готовим к празднику за 2–3 дня, печём без полуфабрикатов.</p>
         <div class="cta">
           <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
           <button type="button" class="btn btn-outline" onclick="filterByCollection('gift')">Собрать набор</button>
         </div>
         <div class="stats">
-          <div class="stat"><b>25 лет</b><span>на рынке</span></div>
+          <div class="stat"><b>25+ лет</b><span>на рынке</span></div>
           <div class="stat"><b>4.6★</b><span>128 оценок</span></div>
           <div class="stat"><b>100%</b><span>своё производство</span></div>
         </div>
@@ -1332,7 +1386,7 @@
         <div class="section-header">
           <span class="section-kicker">Подборки</span>
           <h2 class="section-title">Тематические коллекции</h2>
-          <p class="section-subtitle">Проще выбрать, когда знаешь, зачем нужен торт: день рождения, свадьба или корпоратив.</p>
+          <p class="section-subtitle">Три направления: торты на заказ, наборы к чаю и печенье — выбирайте по категории.</p>
         </div>
 
         <div class="collections-grid">
@@ -1372,7 +1426,7 @@
         <div class="section-header">
           <span class="section-kicker">Витрина</span>
           <h2 class="section-title">Каталог</h2>
-          <p class="section-subtitle">Выбирайте по категории или ищите по названию. Цены ориентировочные — точные скажем по телефону.</p>
+          <p class="section-subtitle">Выбирайте по категории или ищите по названию. Цены ориентировочные: итог зависит от веса и сложности декора — рассчитаем после заявки.</p>
         </div>
 
         <div class="catalog-controls">
@@ -1385,7 +1439,7 @@
 
           <div class="filter-bar">
             <div class="search-input-wrap">
-              <span class="search-icon">🔍</span>
+              <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
               <input type="text" id="searchInput" placeholder="Поиск: медовик, эклеры, печенье, набор…" />
             </div>
             <select class="sort-select" id="sortSelect" aria-label="Сортировка">
@@ -1415,21 +1469,21 @@
 
           <div class="values-list">
             <div class="value-item">
-              <div class="value-icon">🏭</div>
+              <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V10l5 3V10l5 3V4h4v17"/><path d="M8 17h1M13 17h1M17 17h1"/></svg></div>
               <div>
                 <h4 style="font-family: var(--font-sans); font-size: 15px;">Своё производство</h4>
                 <p style="font-size: 13px; color: var(--text-secondary);">Печём на месте каждый день: торты, пирожные и печенье.</p>
               </div>
             </div>
             <div class="value-item">
-              <div class="value-icon">🎂</div>
+              <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21v-7h14v7"/><path d="M5 14c1.6 1.6 3 1.6 4.6 0 1.6 1.6 3.2 1.6 4.8 0 1.6 1.6 3 1.6 4.6 0"/><path d="M12 4v3M9.5 7h5"/></svg></div>
               <div>
                 <h4 style="font-family: var(--font-sans); font-size: 15px;">Торты на заказ</h4>
                 <p style="font-size: 13px; color: var(--text-secondary);">День рождения, свадьба, корпоратив, детский праздник. Декор: гладкий, надпись, фигурный, по фото.</p>
               </div>
             </div>
             <div class="value-item">
-              <div class="value-icon">🚚</div>
+              <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V6h11v10"/><path d="M13 10h4l4 4v2h-8"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></div>
               <div>
                 <h4 style="font-family: var(--font-sans); font-size: 15px;">Доставка и опт</h4>
                 <p style="font-size: 13px; color: var(--text-secondary);">По городу и в соседние регионы. Малые партии для магазинов и кафе.</p>
@@ -1439,16 +1493,16 @@
 
           <div class="stats-row">
             <div>
-              <div class="stat-num">25 лет</div>
-              <div class="stat-label">на рынке</div>
+              <div class="stat-num">2–3 дня</div>
+              <div class="stat-label">срок изготовления</div>
             </div>
             <div>
               <div class="stat-num">4.6 ★</div>
               <div class="stat-label">рейтинг в картах</div>
             </div>
             <div>
-              <div class="stat-num">128</div>
-              <div class="stat-label">оценок клиентов</div>
+              <div class="stat-num">100%</div>
+              <div class="stat-label">своё производство</div>
             </div>
           </div>
         </div>
@@ -1466,22 +1520,10 @@
 
         <div class="reviews-grid" id="reviewsGrid"></div>
 
-        <div class="review-form-box">
-          <h3 style="font-size: 26px; margin-bottom: 14px;">Поделитесь впечатлением о десерте</h3>
-          <form id="reviewForm">
-            <div class="form-row">
-              <input type="text" class="input-field" id="revName" placeholder="Ваше имя *" required />
-              <input type="text" class="input-field" id="revProduct" placeholder="Какой десерт пробовали? *" required />
-              <select class="input-field" id="revRating">
-                <option value="5">★★★★★ (5 из 5)</option>
-                <option value="4">★★★★☆ (4 из 5)</option>
-                <option value="3">★★★☆☆ (3 из 5)</option>
-              </select>
-            </div>
-            <textarea class="input-field" id="revText" rows="3" placeholder="Ваш отзыв..." required style="margin-bottom: 14px;"></textarea>
-            <button type="submit" class="btn btn-primary">Опубликовать отзыв</button>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:10px">На сайте-образце отзыв сохраняется только в вашем браузере. Настоящие отзывы — в карточке на Яндекс.Картах.</p>
-          </form>
+        <div class="review-form-box" style="text-align:center">
+          <h3 style="font-size: 26px; margin-bottom: 10px;">Оставьте отзыв там, где его увидят</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); max-width: 560px; margin: 0 auto 16px;">Все отзывы собираются в карточке организации на Яндекс.Картах. Там же можно поставить оценку и приложить фото.</p>
+          <a class="btn btn-primary" href="https://yandex.ru/maps/org/1768265958/reviews/" target="_blank" rel="noopener">Оставить отзыв на Яндекс.Картах</a>
         </div>
       </div>
     </section>
@@ -1518,8 +1560,12 @@
                 <option value="Индивидуальный торт">Заказ индивидуального торта</option>
                 <option value="Подарочные наборы">Корпоративные / подарочные наборы</option>
                 <option value="Доставка и оплата">Вопрос по доставке и составу</option>
+                <option value="Опт">Опт: магазины, кафе, организации</option>
               </select>
               <textarea class="input-field" id="contactMsg" rows="4" placeholder="Опишите пожелания по вкусу, дате или количеству гостей..." required></textarea>
+              <label class="consent"><input type="checkbox" id="contactConsent" required />
+                <span>Согласен на обработку персональных данных в соответствии с
+                <a href="#" onclick="openPolicy(event)">политикой конфиденциальности</a></span></label>
               <button type="submit" class="btn btn-primary">Отправить сообщение</button>
             </form>
           </div>
@@ -1528,15 +1574,79 @@
             <h3 style="font-size: 28px; margin-bottom: 16px;">Цех и самовывоз</h3>
             <div class="contact-info-list">
               <div><strong>Адрес:</strong> Киселёвск, ул. Привольная, 5Б</div>
-              <div><strong>Режим работы:</strong> Ежедневно с 09:10 до 20:00</div>
-              <div><strong>Телефон:</strong> +7 908 948-65-31</div>
-              <div><strong>Почта:</strong> virtuozzzz@mail.ru</div>
+              <div><strong>Режим работы:</strong> ежедневно 09:10–20:00</div>
+              <div><strong>Телефон:</strong> <a href="tel:+79089486531" style="color:var(--accent-primary)">+7 908 948-65-31</a></div>
+              <div><strong>Почта:</strong> <a href="mailto:virtuozzzz@mail.ru" style="color:var(--accent-primary)">virtuozzzz@mail.ru</a>
+                <button type="button" class="copy-btn" onclick="copyEmail()">Скопировать</button></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                <a class="btn btn-outline btn-sm" href="https://wa.me/79089486531" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn btn-outline btn-sm" href="https://yandex.ru/maps/org/1768265958/" target="_blank" rel="noopener">Яндекс.Карты</a>
+                <a class="btn btn-outline btn-sm" href="mailto:virtuozzzz@mail.ru">Написать на почту</a>
+              </div>
             </div>
-            <a class="map-frame" href="https://yandex.ru/maps/org/1768265958/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:var(--bg-secondary);color:var(--accent-primary);font-weight:600;">Открыть на Яндекс.Картах →</a>
+            <div style="margin-top:18px;padding:18px;background:var(--bg-secondary);border-radius:var(--radius-md)">
+              <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">Самовывоз — по адресу Киселёвск, ул. Привольная, 5Б, в рабочее время. Заказ лучше согласовать заранее.</div>
+              <a href="https://yandex.ru/maps/org/1768265958/" target="_blank" rel="noopener" style="color:var(--accent-primary);font-weight:600">Открыть на Яндекс.Картах →</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
+    <!-- How to order -->
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Как заказать</span>
+          <h2 class="section-title">Четыре шага до торта</h2>
+          <p class="section-subtitle">Без онлайн-оплаты: сначала обсуждаем заказ, потом печём.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h4>Выбираете вкус и декор</h4>
+            <p>Звоните или пишете: повод, дата, число гостей. Можно прислать фото торта-образца.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h4>Считаем вес и цену</h4>
+            <p>Подбираем вес под количество гостей и называем точную стоимость.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h4>Готовим 2–3 дня</h4>
+            <p>Торт на заказ делаем за 2–3 дня. Срочные заказы обсуждаем отдельно.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h4>Забираете или ждёте доставку</h4>
+            <p>Самовывоз с Привольной 5Б или доставка по городу к нужному времени.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wholesale -->
+    <section class="section" id="wholesale">
+      <div class="container">
+        <div class="wholesale">
+          <div>
+            <h3>Опт для магазинов, кафе и организаций</h3>
+            <p>Печём сами, поэтому держим цены производителя и работаем малыми партиями — без склада и посредников.</p>
+            <ul>
+              <li>Малые партии: от одной коробки</li>
+              <li>Документы для бухгалтерии</li>
+              <li>Цены производителя, без наценки посредника</li>
+              <li>Доставка по городу и в соседние регионы — по договорённости</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn btn-primary" href="#contact" onclick="presetWholesale()" style="width:100%;text-align:center">Запросить оптовый прайс</a>
+            <p style="font-size:13px;color:#c9b8ac;margin-top:10px">Ответим в рабочее время, пришлём прайс и условия по партиям.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -1553,15 +1663,15 @@
             <li><a href="#collections">Коллекции</a></li>
             <li><a href="#catalog">Каталог десертов</a></li>
             <li><a href="#about">О цехе</a></li>
-            <li><a href="#blog">Блог и рецепты</a></li>
+            <li><a href="#blog">Советы перед заказом</a></li>
           </ul>
         </div>
         <div>
           <h4>Покупателям</h4>
           <ul class="footer-links">
-            <li><a href="#contact">Условия доставки и оплаты</a></li>
+            <li><a href="#contact">Доставка и самовывоз</a></li>
             <li><a href="#reviews">Отзывы клиентов</a></li>
-            <li><a href="#contact">Корпоративным клиентам</a></li>
+            <li><a href="#wholesale">Опт и корпоративные заказы</a></li>
           </ul>
         </div>
         <div>
@@ -1572,6 +1682,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Кондитерский цех «Виртуоз»</span>
+        <a href="#" onclick="openPolicy(event)" style="color:#C7B7AE;font-size:13px;text-decoration:underline">Политика конфиденциальности</a>
         <span>Цены на сайте ориентировочные — актуальные уточняйте по телефону</span>
       </div>
     </div>
@@ -1581,9 +1692,9 @@
   <div class="backdrop" id="backdrop"></div>
 
   <!-- Wishlist Drawer -->
-  <aside class="drawer" id="wishlistDrawer" aria-label="Список желаний">
+  <aside class="drawer" id="wishlistDrawer" aria-label="Избранное">
     <div class="drawer-header">
-      <h3 style="font-size: 26px;">Список желаний</h3>
+      <h3 style="font-size: 26px;">Избранное</h3>
       <button type="button" class="icon-btn" onclick="closeAllOverlays()">✕</button>
     </div>
     <div class="drawer-body" id="wishlistBody"></div>
@@ -1592,7 +1703,7 @@
   <!-- Cart Drawer -->
   <aside class="drawer" id="cartDrawer" aria-label="Корзина">
     <div class="drawer-header">
-      <h3 style="font-size: 26px;">Ваша корзина</h3>
+      <h3 style="font-size: 26px;">Список заказа</h3>
       <button type="button" class="icon-btn" onclick="closeAllOverlays()">✕</button>
     </div>
     <div class="drawer-body" id="cartBody"></div>
@@ -1605,6 +1716,26 @@
       <button type="button" class="icon-btn" onclick="closeAllOverlays()">✕</button>
     </div>
     <div id="detailModalContent"></div>
+  </div>
+
+  <!-- Policy Modal -->
+  <div class="modal" id="policyModal" role="dialog" aria-modal="true" style="max-width:760px">
+    <div style="display:flex;justify-content:flex-end"><button type="button" class="icon-btn" onclick="closeAllOverlays()">✕</button></div>
+    <div class="policy">
+      <h3 style="font-family:var(--font-display);font-size:32px;margin-bottom:10px">Политика конфиденциальности</h3>
+      <p>Как кондитерский цех «Виртуоз» (Киселёвск, ул. Привольная, 5Б) обрабатывает персональные данные посетителей сайта.</p>
+      <h4>Какие данные собираются</h4>
+      <p>Только те, что вы указываете сами: имя, телефон или имя пользователя в мессенджере, текст сообщения, состав заказа.</p>
+      <h4>Зачем они нужны</h4>
+      <p>Чтобы связаться с вами, рассчитать стоимость и выполнить заказ. Данные не передаются третьим лицам и не используются для рассылок без вашего согласия.</p>
+      <h4>Как хранятся</h4>
+      <p>Заявки приходят на электронную почту цеха и хранятся не дольше, чем нужно для выполнения заказа и гарантийных обязательств.</p>
+      <h4>Ваши права</h4>
+      <p>Вы можете отозвать согласие и попросить удалить данные: напишите на <a href="mailto:virtuozzzz@mail.ru">virtuozzzz@mail.ru</a> или позвоните <a href="tel:+79089486531">+7 908 948-65-31</a>.</p>
+      <h4>Cookies и локальное хранилище</h4>
+      <p>Сайт запоминает список заказа и избранное в вашем браузере. Эти данные остаются на устройстве и на сервер не отправляются.</p>
+      <p style="margin-top:14px;font-size:12px;color:var(--text-muted)">Оператор: кондитерский цех «Виртуоз», Киселёвск. Реквизиты (ИНН/ОГРН) предоставляются по запросу.</p>
+    </div>
   </div>
 
   <!-- Toast Container -->
@@ -1919,7 +2050,7 @@
       if (state.wishlist.length === 0) {
         body.innerHTML = `<div style="text-align: center; padding: 48px 16px; color: var(--text-secondary);">
           <div style="font-size: 40px; margin-bottom: 10px;">♡</div>
-          <p style="font-weight: 600; margin-bottom: 6px;">Список желаний пока пуст</p>
+          <p style="font-weight: 600; margin-bottom: 6px;">В избранном пока пусто</p>
           <p style="font-size: 13px;">Нажмите на сердечко на карточке десерта, чтобы сохранить его на будущее.</p>
         </div>`;
         return;
@@ -1956,7 +2087,7 @@
       saveState();
       updateBadges();
       renderCartDrawer();
-      showToast(`Добавлено в корзину: ${product.title}`);
+      showToast(`Добавлено в список заказа: ${product.title}`);
     }
 
     function changeCartQty(id, delta) {
@@ -1980,7 +2111,7 @@
       if (state.cart.length === 0) {
         body.innerHTML = `<div style="text-align: center; padding: 48px 16px; color: var(--text-secondary);">
           <div style="font-size: 40px; margin-bottom: 10px;">🛍</div>
-          <p style="font-weight: 600; margin-bottom: 6px;">В корзине пока нет десертов</p>
+          <p style="font-weight: 600; margin-bottom: 6px;">В списке заказа пока пусто</p>
           <p style="font-size: 13px;">Выберите свежую выпечку или торт из каталога.</p>
         </div>`;
         footer.innerHTML = "";
@@ -2031,6 +2162,7 @@
         
         <form id="checkoutForm" style="margin-top: 20px; display: grid; gap: 10px;">
           <div style="font-weight: 700; font-size: 15px;">Оформление заказа</div>
+          <p style="font-size:12px;color:var(--text-muted);margin:-4px 0 6px">Итоговая стоимость зависит от веса и сложности декора — точную сумму подтвердим после заявки.</p>
           <input type="text" id="orderName" class="input-field" placeholder="Ваше имя *" required />
           <input type="text" id="orderPhone" class="input-field" placeholder="Телефон или @telegram *" required />
           <select id="orderDelivery" class="input-field">
@@ -2038,7 +2170,9 @@
             <option value="Самовывоз из пекарни">Самовывоз (ул. Привольная, 5Б)</option>
           </select>
           <input type="text" id="orderAddress" class="input-field" placeholder="Адрес доставки или пожелания по надписи" />
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">Оформить заказ на ${formatPrice(total)}</button>
+          <label class="consent"><input type="checkbox" id="orderConsent" required />
+            <span>Согласен на обработку персональных данных (<a href="#" onclick="openPolicy(event)">политика</a>)</span></label>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">Отправить заказ на ${formatPrice(total)}</button>
         </form>
       `;
 
@@ -2067,6 +2201,9 @@
         }).join("\n");
 
         const orderSummary = `Заказ #${orderId}\nКлиент: ${name} (${phone})\nСпособ: ${delivery}\nАдрес/комментарий: ${address}\n\nСостав:\n${summaryLines}\n\nИтого: ${formatPrice(total)}`;
+        window.location.href = "mailto:virtuozzzz@mail.ru?subject=" +
+          encodeURIComponent("Заказ " + orderId + " с сайта Виртуоз") +
+          "&body=" + encodeURIComponent(orderSummary);
 
         state.cart = [];
         saveState();
@@ -2076,7 +2213,7 @@
           <div style="text-align: center; padding: 24px 10px;">
             <div style="font-size: 46px; margin-bottom: 10px;">🎉</div>
             <h4 style="font-family: var(--font-display); font-size: 30px; margin-bottom: 8px;">Заказ #${orderId} принят!</h4>
-            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">Кондитер свяжется с вами в течение 10 минут для подтверждения деталей.</p>
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">Мы получили состав заказа. Если письмо не открылось — скопируйте текст ниже и пришлите его в WhatsApp или на почту.</p>
             <textarea class="input-field" rows="7" readonly style="font-size: 12px; margin-bottom: 12px;">${orderSummary}</textarea>
             <button type="button" class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText(\`${orderSummary.replace(/`/g, "'")}\`); showToast('Состав заказа скопирован!')">Скопировать детали заказа</button>
           </div>
@@ -2217,28 +2354,37 @@
       renderProducts();
     });
 
-    document.getElementById("reviewForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const newRev = {
-        id: Date.now(),
-        author: document.getElementById("revName").value.trim(),
-        product: document.getElementById("revProduct").value.trim(),
-        rating: parseInt(document.getElementById("revRating").value, 10),
-        date: "Только что",
-        text: document.getElementById("revText").value.trim()
-      };
-      state.reviews.unshift(newRev);
-      saveState();
-      renderReviews();
-      this.reset();
-      showToast("Спасибо! Ваш отзыв опубликован");
-    });
-
     document.getElementById("contactForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      showToast("Заявка отправлена! Мы скоро свяжемся с вами");
-      this.reset();
+      const name = document.getElementById("contactName").value.trim();
+      const phone = document.getElementById("contactPhone").value.trim();
+      const topic = document.getElementById("contactTopic").value;
+      const msg = document.getElementById("contactMsg").value.trim();
+      const body = "Заявка с сайта Виртуоз\n\nИмя: " + name + "\nКонтакт: " + phone +
+                   "\nТема: " + topic + "\n\nСообщение:\n" + msg;
+      window.location.href = "mailto:virtuozzzz@mail.ru?subject=" +
+        encodeURIComponent("Заявка с сайта: " + topic) + "&body=" + encodeURIComponent(body);
+      showToast("Открываем почту — отправьте письмо, и мы ответим");
     });
+
+    function copyEmail() {
+      navigator.clipboard.writeText("virtuozzzz@mail.ru").then(
+        () => showToast("Адрес скопирован: virtuozzzz@mail.ru"),
+        () => showToast("Адрес: virtuozzzz@mail.ru")
+      );
+    }
+
+    function openPolicy(e) {
+      if (e) e.preventDefault();
+      openOverlay("policyModal");
+    }
+
+    function presetWholesale() {
+      const sel = document.getElementById("contactTopic");
+      if (sel) sel.value = "Опт";
+      const name = document.getElementById("contactName");
+      if (name) setTimeout(() => name.focus(), 400);
+    }
 
     // Init
     renderCategories();
