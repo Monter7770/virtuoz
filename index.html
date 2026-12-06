@@ -1269,9 +1269,14 @@
       .hero .side{display:none}
     }
   /* ---------- верхняя полоса, формы, новые блоки ---------- */
+  .hero-photo{display:none}
   .cartbtn-icon{display:none}
+  @media (max-width:860px){.hero-photo{display:block;margin:20px 0 4px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-md)}
+    .hero-photo img{width:100%;height:auto;display:block}}
+  .stat b,.stat-num,.price-current,.price,.cnt,.hero .stat b,.amount,.total{font-variant-numeric:lining-nums}
+  h1,h2,h3,.brand-logo,.section-title,.hero h1{font-variant-numeric:lining-nums}
   .topbar{background:#2b1b17;color:#f7efe6;font-size:13px}
-  .topbar-in{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;flex-wrap:wrap}
+  .topbar-in{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 24px;flex-wrap:wrap}
   .topbar-item{display:flex;align-items:center;gap:8px}
   .topbar a{color:#f7efe6;text-decoration:none}
   .topbar a:hover{color:#e9c79a}
@@ -1304,7 +1309,9 @@
     .brand-logo small{font-size:9.5px;letter-spacing:.1em;white-space:nowrap}
     .header-actions{gap:8px}
     .hero h1{font-size:34px;line-height:1.12}
-    .hero .stats{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px;text-align:center;flex-wrap:nowrap}
+    .hero .stats{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px;text-align:center;align-items:start;flex-wrap:nowrap}
+    .hero .stat span{line-height:1.15;white-space:nowrap;font-size:10px}
+    .topbar-in{padding:9px 16px}
     .stat b{font-size:17px;display:block;white-space:nowrap;line-height:1.15}
     .stat span{white-space:normal}
     .stat span{font-size:11px;line-height:1.3}
@@ -1371,11 +1378,12 @@
         <div class="mid">
         <div class="pill">Своё производство · с 2000 года · Киселёвск</div>
         <h1>Торты на заказ<br><em>в Киселёвске</em></h1>
-        <p class="lead">Торты, пирожные и печенье собственного производства. Готовим к празднику за 2–3 дня, печём без полуфабрикатов — с 2000 года.</p>
+        <p class="lead">Торты, пирожные и печенье собственного производства. Готовим к празднику за 2–3 дня, печём без полуфабрикатов.</p>
         <div class="cta">
           <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
           <button type="button" class="btn btn-outline" onclick="filterByCollection('gift')">Собрать набор</button>
         </div>
+        <figure class="hero-photo"><img src="img/sq_cake.jpg" alt="Торт на заказ в Киселёвске" loading="eager"></figure>
         <div class="stats">
           <div class="stat"><b>25+ лет</b><span>на рынке</span></div>
           <div class="stat"><b>4.6★</b><span>128 оценок</span></div>
